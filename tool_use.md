@@ -32,7 +32,7 @@ The products of the building process are stored in the following folders:
 
 ## Configuration options
 
-Fine-tune the Makefile's behavior, such as defining the distributions to build or configuring output folders, by adjusting the following variables:
+Fine-tune the Makefile's behavior, such as defining the distributions to build or configuring output folders, by adjusting the following variables. Simply create a `Makefile.local` file and set the variables as needed:
 
 | Variable              | Description                                                                                   |
 |-----------------------|-----------------------------------------------------------------------------------------------|
@@ -48,10 +48,9 @@ Fine-tune the Makefile's behavior, such as defining the distributions to build o
 | `LINUX_CONTEXT_PACKAGES`         | Lists Linux context packages generated.                                            |
 | `WINDOWS_CONTEXT_PACKAGES`       | Lists Windows context packages generated.                                          |
 
-For obtaining a more verbose output to troubleshoot any issue, create `Makefile.local` file and add:
+For example, to obtain a more verbose output to troubleshoot any issue, add the following contents:
 
 ```
 PACKER_HEADLESS    := false
 PACKER_LOG         := 1
 ```
-
