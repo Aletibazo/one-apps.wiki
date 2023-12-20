@@ -4,7 +4,7 @@
 
 Any Linux distribution can be used to build the contextualization packages and appliances. However it is probably easier to meet the dependencies below either with a deb based system (e.g. Debian or Ubuntu) or with Fedora.
 
-## Requirements 
+## Software Dependencies  
 
 ### Linux Context Packages
 * Ruby
