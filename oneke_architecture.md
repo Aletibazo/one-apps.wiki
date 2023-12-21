@@ -120,9 +120,6 @@ ONEAPP_VROUTER_ETH1_VIP0      172.20.0.86
 ================================
 ```
 
-Apologies for the misunderstanding! Here's the content in Markdown format, without adding any extra sections:
-
-```markdown
 On a leader VNF node IP/NAT configuration will look like these listings:
 
 ```bash
