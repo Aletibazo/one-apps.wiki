@@ -132,4 +132,13 @@ The following `CONTEXT` attributes allow configuring additional guest aspects:
 OpenNebula offers a centralized service to share data between Virtual Machines and the main daemon. To access this service, the VM requires a security token. Simply add `TOKEN = "YES"` in the contextualization section to include it.
 
 ## Re-contextualization a VM Guest
-:rotating_light: TODO
+
+Recontextualization is triggerd by udev on following events:
+
+| Event                                                 | Service started                           |
+|-------------------------------------------------------|-------------------------------------------|
+| Network interface add/remove                          | one-context-reconfigure-delayed           |
+| CDROM changed                                         | one-context-reconfigure                   |
+| Disk changed or hot-attached                          | one-context-force                         |
+
+See more details in [udev rules](../tree/master/context-linux/src/lib/udev/rules.d/) for various systems.
