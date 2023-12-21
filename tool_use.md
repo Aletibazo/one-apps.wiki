@@ -1,4 +1,4 @@
-## Usage:
+# Using the Build Tools
 
 Building appliances and contextualization packages is made simple with the provided Makefile. To explore available options, just run `make help`:
 
