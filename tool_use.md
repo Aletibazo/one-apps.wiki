@@ -1,4 +1,4 @@
-# Using the Build Tools
+# Using the build tools
 
 Building appliances and contextualization packages is made simple with the provided Makefile. To explore available options, just run `make help`:
 
