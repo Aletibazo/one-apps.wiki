@@ -119,3 +119,35 @@ ONEAPP_VROUTER_ETH0_VIP0      10.2.11.86
 ONEAPP_VROUTER_ETH1_VIP0      172.20.0.86
 ================================
 ```
+
+
+```mermaid
+graph LR
+    Internet[Internet] -- Public VNF -- VNF
+    Public VNF -- Master -- Master
+    Public VNF -- Worker -- Worker
+    Public VNF -- Storage -- Storage
+
+    subgraph VNF
+        style VNF fill:#fff,stroke:#333,stroke-width:2px
+        VNF[Load Balancer: 10.2.11.86]
+        VNF -->|NAT ⇅| Master
+        VNF --> Worker
+        VNF -->|NAT ⇅| Storage
+    end
+
+    subgraph Master
+        style Master fill:#fff,stroke:#333,stroke-width:2px
+        Master[172.20.0.101<br>GW: 172.20.0.86<br>DNS: 1.1.1.1]
+    end
+
+    subgraph Worker
+        style Worker fill:#fff,stroke:#333,stroke-width:2px
+        Worker[172.20.0.102<br>GW: 172.20.0.86<br>DNS: 1.1.1.1]
+    end
+
+    subgraph Storage
+        style Storage fill:#fff,stroke:#333,stroke-width:2px
+        Storage[172.20.0.103<br>GW: 172.20.0.86<br>DNS: 1.1.1.1]
+    end
+```
