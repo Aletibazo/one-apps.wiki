@@ -25,4 +25,4 @@ Any Linux distribution can be used to build the contextualization packages and a
 * qemu-utils (includes qemu-img)
 * guestfs-tools (includes virt-sysprep)
 
-It is recommended to install the latest version of Packer from Hashicorp official repositories (https://developer.hashicorp.com/packer/tutorials/docker-get-started/get-started-install-cli#installing-packer). As a dependency, the Qemu Packer plugin will be installed as part of the build process.
+It is recommended to install the latest version of Packer from [Hashicorp official repositories](https://developer.hashicorp.com/packer/tutorials/docker-get-started/get-started-install-cli#installing-packer). As a dependency, the Qemu Packer plugin will be installed as part of the build process.
