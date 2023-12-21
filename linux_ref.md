@@ -7,9 +7,9 @@ This table lists all the attributes supported by the context packages
 |-------------------------------|-----------------------------------------------------------------------------------------------|
 | `START_SCRIPT`                | Script executed on machine boot. Can contain shebang if not a shell script. Example: `START_SCRIPT="yum upgrade"` or `START_SCRIPT="choco upgrade all"` for Bash and PowerShell respectively. |
 | `START_SCRIPT_BASE64`         | Same as `START_SCRIPT` but encoded in Base64.                                                  |
-| `TOKEN`                       | `YES` to create a `token.txt` file for [OneGate monitoring](onegate_usage).                    |
+| `TOKEN`                       | `YES` to create a `token.txt` file for OneGate monitoring.                    |
 | `ONEGATE_ENDPOINT`            | Automatically added by OpenNebula if `TOKEN` is `YES`. Defaults to `http://169.254.16.9:5030`. Value loaded from `/etc/one/oned.conf`. |
-| `NETWORK`                     | `YES` to automatically fill networking parameters for each NIC, used by [Contextualization packages](context_overview). |
+| `NETWORK`                     | `YES` to automatically fill networking parameters for each NIC, used by Contextualization packages. |
 | `NETCFG_TYPE`                 | Network configuration service inside guest VM responsible for configuring NICs: empty (autodetects suitable service inside VM), `bsd` (for FreeBSD network configuration), `interfaces` (for Debian-style configuration via `/etc/network/interfaces`), `netplan` (for Netplan, set custom Netplan renderer via `NETCFG_NETPLAN_RENDERER`), `networkd` (for systemd-networkd), `nm` (for NetworkManager), `scripts` (for legacy Red Hat-style configuration via `ifcfg-ethX` files). |
 | `NETCFG_NETPLAN_RENDERER`     | Netplan renderer (effective only when `NETCFG_TYPE=netplan`): empty or `networkd` (for systemd-networkd), `NetworkManager` (for NetworkManager). |
 | `SET_HOSTNAME`                | Sets the VM hostname.                                                                           |
