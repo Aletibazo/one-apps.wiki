@@ -68,64 +68,69 @@ Known Issues:
   - on `NETCFG_TYPE=netplan` with **networkd**,
   - on `NETCFG_TYPE=networkd`.
 
+
+
+
 ## User Credentials
 
 One of the other very important things you have to configure is user credentials to connect to the newly created Virtual Machine. For linux base images we recommend to use SSH public key authentication and using it with OpenNebula is very convenient.
 
-The first thing the users should do its to add their SSH public key (or keys) to its OpenNebula user configuration. This can be done in the Settings section of the web interface or using the command line interface.
+Begin by adding your SSH public key (or keys) to your OpenNebula user configuration. This can be accomplished through the Settings section on the web interface or via the command line interface.
 
-Then in the Virtual Machine Template we add the option:
+Next, in the Virtual Machine Template, include the following option so the VM will inherit the SSH public key of the user who initiated them :
 
-    CONTEXT = [
-        SSH_PUBLIC_KEY = "$USER[SSH_PUBLIC_KEY]"
-    ]
+```plaintext
+CONTEXT = [
+    SSH_PUBLIC_KEY = "$USER[SSH_PUBLIC_KEY]"
+]
+```
 
-Using this system the new Virtual Machines will be configured with the SSH public key of the user that instantiated it.
+Additionally, the options `USERNAME` and `PASSWORD` can be used to create an initial administrator and set their password:
 
-You can also use the options ``USERNAME`` and ``PASSWORD`` to create and set the password of an initial administrator.
+```plaintext
+CONTEXT = [
+    USERNAME = "Administrator",
+    PASSWORD = "VeryComplexPassw0rd"
+]
+```
 
-    CONTEXT = [
-        USERNAME = "Administrator",
-        PASSWORD = "VeryComplexPassw0rd"
-    ]
+:green_book: Note that this password is encrypted both within the virtual machine and in the virtual machine template.
 
-:green_book: This password is encrypted in the virtual machine and in the virtual machine template.
 
 ## Execute Scripts on Boot
 
-To be able to execute commands on boot, for example, to install some software, you can use the option ``START_SCRIPT``. When this option is used a new file that contains the value of the option will be created and executed.
+To execute commands during boot you can use the `START_SCRIPT` option. This option creates and executes a new file containing the specified value. The scripting language used can be any installed in the base image, accompanied by the appropriate shebang line.
 
-This can be any scripting language as long as it is installed in the base image and the proper shebang line is set (shell scripts don't need shebang).
+In the following example, a bash script will be executed to install the `ntpdate` package and set the time:
 
-In this example some commands will be executed using ``bash`` shell that will install the package ``ntpdate`` and set the time.
+```plaintext
+CONTEXT = [
+    START_SCRIPT = "#!/bin/bash
+yum update
+yum install -y ntpdate
+ntpdate 0.pool.ntp.org"
+]
+```
 
-    CONTEXT = [
-        START_SCRIPT = "#!/bin/bash
-    yum update
-    yum install -y ntpdate
-    ntpdate 0.pool.ntp.org"
-    ]
+For more intricate scripts, utilize the `START_SCRIPT_BASE64` option, which accepts a base64 encoded string that will be decoded before writing the temporary script file.
 
-To add more complex scripts you can also use the option ``START_SCRIPT_BASE64``. This option gets a base64 encoded string that will be decoded before writing the temporary script file.
+## File System Configuration
 
-## File system configuration
+OpenNebula enables resizing VM disk images before boot, allowing users to provide lightweight base images.  In this case you can instruct the context packages to grow the file systems to match the new disk size. In particular you can add to the ``CONTEXT`` section the following options:
 
-OpenNebula allows resizing VM disk images before starting it, so you can provide light base images for users. In this case you can instruct the context packages to grow the file systems to match the new disk size. In particular you can add to the ``CONTEXT`` section the following options:
+- `GROW_ROOTFS`: Automatically grows the root file system.
+- `GROW_FS`: Specifies mountpoints to grow (e.g., `/mnt/disk /data`).
 
-* ``GROW_ROOTFS`` to automatic growing of the root filesystem.
-* ``GROW_FS`` to specify mountpoints to grow (e.g.: ``/mnt/disk /data``) 
+Also, you can skip the automatic mounting of any detected swap device with `IGNORE_SWAP`. Note that this does **not** affect swap defined in `/etc/fstab`.
 
-Also you can skip the auto-mounting of any found swap device with ``IGNORE_SWAP``. Note this this does **not** affect swap defined in ``/etc/fstab``.
+## Other System Configuration
 
-## Other system configuration
+The following `CONTEXT` attributes allow configuring additional guest aspects:
 
-The following ``CONTEXT`` attributes let you configure additional aspects of the guest:
+- `TIMEZONE`: Specifies the time zone to set, matching the zone file name relative to `/usr/share/zoneinfo/` (e.g., `US/Central`).
+- `SET_HOSTNAME`: Sets the VM hostname. Alternatively, add `DNS_HOSTNAME = "YES"` to set the VM hostname to the reverse DNS name from the first IP.
 
-* ``TIMEZONE``: Time zone to set. The name must match the zone file name relative to ``/usr/share/zoneinfo/`` (e.g. ``US/Central``)
-* ``SET_HOSTNAME``: The is parameter value will be the hostname of the VM. Alternatively add ``DNS_HOSTNAME = "YES"`` to context to to set the VM hostname to the reverse dns name from the first IP.
+### OneGate Token
 
-OneGate Token
--------------
-
-OpenNebula has a centralized service to share data between Virtual Machines and the main daemon, useful to set monitoring information that can be gathered inside the VM and configuration data. To access this service the VM needs a security token, simply add ``TOKEN = "YES"`` in the contextualization section to include it.
+OpenNebula offers a centralized service to share data between Virtual Machines and the main daemon. To access this service, the VM requires a security token. Simply add `TOKEN = "YES"` in the contextualization section to include it.
 
