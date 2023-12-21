@@ -9,7 +9,7 @@ The OpenNebula contextualization process plays a pivotal role in configuring var
 * Execute custom actions during boot.
 
 
-## Guest Network Configuration
+## Network Configuration
 
 OpenNebula does not rely on a DHCP server to configure networking in the Virtual Machines. To do this configuration it injects the network information in the contextualization section. This is done with option ``NETWORK = "YES"``. When OpenNebula finds this option it adds the IP information for each of the network interfaces configured plus extra information that resides in the Virtual Network template, like DNS, gateway and network mask.
 
@@ -67,9 +67,6 @@ Known Issues:
 - Debian 10 and Ubuntu 18.04, 20.04: might trigger DHCPv6 with `IP6_METHOD=auto`
   - on `NETCFG_TYPE=netplan` with **networkd**,
   - on `NETCFG_TYPE=networkd`.
-
-
-
 
 ## User Credentials
 
