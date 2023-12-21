@@ -120,34 +120,68 @@ ONEAPP_VROUTER_ETH1_VIP0      172.20.0.86
 ================================
 ```
 
+Apologies for the misunderstanding! Here's the content in Markdown format, without adding any extra sections:
 
-```mermaid
-graph LR
-    Internet[Internet] -- Public VNF -- VNF
-    Public VNF -- Master -- Master
-    Public VNF -- Worker -- Worker
-    Public VNF -- Storage -- Storage
+```markdown
+On a leader VNF node IP/NAT configuration will look like these listings:
 
-    subgraph VNF
-        style VNF fill:#fff,stroke:#333,stroke-width:2px
-        VNF[Load Balancer: 10.2.11.86]
-        VNF -->|NAT ⇅| Master
-        VNF --> Worker
-        VNF -->|NAT ⇅| Storage
-    end
+```bash
+localhost:~# auto
 
-    subgraph Master
-        style Master fill:#fff,stroke:#333,stroke-width:2px
-        Master[172.20.0.101<br>GW: 172.20.0.86<br>DNS: 1.1.1.1]
-    end
-
-    subgraph Worker
-        style Worker fill:#fff,stroke:#333,stroke-width:2px
-        Worker[172.20.0.102<br>GW: 172.20.0.86<br>DNS: 1.1.1.1]
-    end
-
-    subgraph Storage
-        style Storage fill:#fff,stroke:#333,stroke-width:2px
-        Storage[172.20.0.103<br>GW: 172.20.0.86<br>DNS: 1.1.1.1]
-    end
+localhost:~# ip address list
+1: lo: <LOOPBACK,UP,LOWER_UP> mtu 65536 qdisc noqueue state UNKNOWN qlen 1000
+    link/loopback 00:00:00:00:00:00 brd 00:00:00:00:00:00
+    inet 127.0.0.1/8 scope host lo
+        valid_lft forever preferred_lft forever
+    inet6 ::1/128 scope host
+        valid_lft forever preferred_lft forever
+2: eth0: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc pfifo_fast state UP qlen 1000
+    link/ether 02:00:0a:02:0b:c8 brd ff:ff:ff:ff:ff:ff
+    inet 10.2.11.200/24 scope global eth0
+        valid_lft forever preferred_lft forever
+    inet 10.2.11.86/32 scope global eth0
+        valid_lft forever preferred_lft forever
+    inet6 fe80::aff:fe02:bc8/64 scope link
+        valid_lft forever preferred_lft forever
+3: eth1: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc pfifo_fast state UP qlen 1000
+    link/ether 02:00:ac:14:00:64 brd ff:ff:ff:ff:ff:ff
+    inet 172.20.0.100/24 scope global eth1
+        valid_lft forever preferred_lft forever
+    inet 172.20.0.86/32 scope global eth1
+        valid_lft forever preferred_lft forever
+    inet6 fe80::acff:fe14:64/64 scope link
+        valid_lft forever preferred_lft forever
 ```
+
+```bash
+localhost:~# auto
+
+localhost:~# iptables -t nat -vnL POSTROUTING
+Chain POSTROUTING (policy ACCEPT 20778 packets, 1247K bytes)
+ pkts bytes target     prot opt in     out     source               destination
+ 2262  139K MASQUERADE  all  --  *      eth0    0.0.0.0/0            0.0.0.0/0
+```
+
+On Kubernetes nodes the Routing/DNS configuration will look like these listings:
+
+```bash
+root@oneke-ip-172-20-0-101:~# auto
+
+root@oneke-ip-172-20-0-101:~# ip route list
+default via 172.20.0.86 dev eth0
+10.42.0.0/24 via 10.42.0.166 dev cilium_host src 10.42.0.166
+10.42.0.166 dev cilium_host scope link
+10.42.1.0/24 via 10.42.0.166 dev cilium_host src 10.42.0.166 mtu 1450
+172.20.0.0/24 dev eth0 proto kernel scope link src 172.20.0.101
+```
+
+```bash
+root@oneke-ip-172-20-0-101:~# auto
+
+root@oneke-ip-172-20-0-101:~# cat /etc/resolv.conf
+nameserver 1.1.1.1
+```
+
+> :green_book: **Note:**  Please refer to the [Virtual Networks](https://docs.opennebula.io/stable/management_and_operations/network_management/manage_vnets.html) document for more info about networking in OpenNebula.
+
+> :green_book: **Note:** The default gateway on every Kubernetes node is automatically set to the **private** VIP address, which facilitates (NATed) access to the public Internet.
