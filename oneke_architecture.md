@@ -62,9 +62,6 @@ The master role is responsible for running RKE2's **Control Plane**, managing th
 ### Worker Role
 
 The worker role deploys standard RKE2 nodes without any taints or labels and serves as the default destination for regular workloads.
-Here is the text translated to markdown:
-
----
 
 ## Storage Role
 
