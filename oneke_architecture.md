@@ -1,4 +1,4 @@
-# Architecture Overview
+# Architecture
 
 OneKE is available as a Virtual Appliance from the [OpenNebula Public MarketPlace](https://marketplace.opennebula.io/appliance).
 
