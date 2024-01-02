@@ -18,6 +18,9 @@
 * OneKE (OpenNebula Kubernetes Edition)
   * [Overview](oneke_intro)
   * [Architecture](oneke_architecture)
+  * [Deployment](oneke_deploy)
+  * [Operations](oneke_ops)
+  * [Troubleshooting](oneke_debug)
 * Virtual Router
   * [Release notes](vr_release)
   * [Features and usage](vr_feature)
