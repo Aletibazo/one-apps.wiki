@@ -2,12 +2,17 @@
 
 OneKE is a minimal [hyperconverged](https://en.wikipedia.org/wiki/Hyper-converged_infrastructure) Kubernetes platform that comes with OpenNebula out of the box. OneKE is based on [RKE2 - Rancher's Next Generation Kubernetes Distribution](https://docs.rke2.io/) with preinstalled components to handle persistence, ingress traffic, and on-prem load balancing.
 
+## Download
+
+The latest version of OneKE can be downloaded from the OpenNebula public Marketplace:
+
+* [Service OneKE 1.27](https://marketplace.opennebula.io/appliance/7c82d610-73f1-47d1-a85a-d799e00c631e)
+* [Service OneKE 1.27a](https://marketplace.opennebula.io/appliance/6f97fe15-0d4f-4a13-9cec-1766cd2bf225)
+
 ## Components
 
 | Component                   | Version                                                                   |
 |-----------------------------|---------------------------------------------------------------------------|
-| [Service OneKE 1.27](https://marketplace.opennebula.io/appliance/7c82d610-73f1-47d1-a85a-d799e00c631e)  |
-| [Service OneKE 1.27a](https://marketplace.opennebula.io/appliance/6f97fe15-0d4f-4a13-9cec-1766cd2bf225) |
 | Ubuntu                      | 22.04 LTS                                                                 |
 | Kubernetes/RKE2             | v1.27.2+rke2r1                                                            |
 | CNI/RKE2                    | v1.27.2+rke2r1                                                            |
