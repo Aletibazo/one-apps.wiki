@@ -2,7 +2,7 @@
 
 The OpenNebula Apps project offers a comprehensive suite of tools to construct specialized appliances tailored for your OpenNebula cloud environment. Within this repository, you'll find:
 
-* Contextualization packages designed for both Linux and Windows operating systems. 
+* Contextualization packages designed for both Linux and Windows operating systems.
 * Packer build scripts crafted to generate contextualized qcow2 disk images compatible with a variety of standard Linux OS distributions.
 * The Virtual Router (VR) appliance, delivering multiple virtualized network functions (VNFs) to enhance network operations within your cloud setup.
 * The OneKE appliance, streamlining the deployment of a Kubernetes platform, ensuring a more efficient and optimized experience.
@@ -17,13 +17,13 @@ The OpenNebula Apps project offers a comprehensive suite of tools to construct s
   * [Release notes](linux_release)
   * [Installation](linux_installation)
   * [Features and usage](linux_feature)
-  * [Context attributes reference](linux_ref) 
+  * [Context attributes reference](linux_ref)
   * [Developer information](linux_dev)
 * Windows Contextualization Packages
   * [Release notes](win_release)
   * [Installation](win_installation)
   * [Features and usage](win_feature)
-  * [Context attributes reference](win_ref) 
+  * [Context attributes reference](win_ref)
   * [Developer information](win_dev)
 * OneKE (OpenNebula Kubernetes Edition)
   * [Release notes](oneke_release)
@@ -31,3 +31,6 @@ The OpenNebula Apps project offers a comprehensive suite of tools to construct s
 * Virtual Router
   * [Release notes](vr_release)
   * [Features and usage](vr_feature)
+* WordPress
+  * [Release notes](wp_release)
+  * [Features and usage](wp_feature)
