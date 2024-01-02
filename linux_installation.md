@@ -12,7 +12,7 @@ Alternatively, if you prefer manual installation of the contextualization packag
 # systemctl enable network.service
 ```
 
-### RHEL 9.x (AlmaLinux/RockyLinux/Oracle Linux 9.x) and Fedora 36, 37
+### RHEL 9.x (AlmaLinux/RockyLinux/Oracle Linux 9.x) and Fedora 37, 38
 ```bash
 # wget https://github.com/OpenNebula/addon-context-linux/releases/download/v6.8.1/one-context-6.8.1-1.el9.noarch.rpm
 # yum install -y epel-release
@@ -27,13 +27,13 @@ Alternatively, if you prefer manual installation of the contextualization packag
 # dpkg -i one-context_*deb || apt-get install -fy
 ```
 
-### OpenSUSE 15 and Tumbleweed
+### OpenSUSE 15
 ```bash
 # wget https://github.com/OpenNebula/addon-context-linux/releases/download/v6.8.1/one-context-6.8.1-1.suse.noarch.rpm
 # zypper --no-gpg-check install -y one-context-[0-9]*suse*rpm
 ```
 
-### ALT Linux p9, p10, Sisyphus
+### ALT Linux p9, p10
 ```bash
 # wget https://github.com/OpenNebula/addon-context-linux/releases/download/v6.8.1/one-context-6.8.1-alt1.noarch.rpm
 # apt-get install -fy one-context-[0-9]*alt*rpm
