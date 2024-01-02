@@ -26,10 +26,10 @@ Contextualization parameters provided in the Virtual Machine template controls t
 
 
 ### Site Address
-The service listens on the address (or, IP resolved name) defined in ONEAPP_SITE_HOSTNAME. If no parameter is provided, it tries to use the first routable address of the virtual machine. If there are only loopback address(es), it fallbacks to localhost, but at that point, the service will function only from within the virtual machine. It’s good practice to assign a proper IP address to your virtual machine and also this address as a value of ONEAPP_SITE_HOSTNAME.
+The service listens on the address (or, IP resolved name) defined in `ONEAPP_SITE_HOSTNAME`. If no parameter is provided, it tries to use the first routable address of the virtual machine. If there are only loopback address(es), it fallbacks to localhost, but at that point, the service will function only from within the virtual machine. It’s good practice to assign a proper IP address to your virtual machine and also this address as a value of `ONEAPP_SITE_HOSTNAME`.
 
 ### SSL
-If ONEAPP_SSL_CERT and ONEAPP_SSL_PRIVKEY are set, the service will be configured to listen to both on HTTP (port 80) and secured HTTPS (port 443). The ONEAPP_SSL_CHAIN is optional for the service configuration but may be necessary for the connection verification by the clients.
+If `ONEAPP_SSL_CERT` and `ONEAPP_SSL_PRIVKEY` are set, the service will be configured to listen to both on HTTP (port 80) and secured HTTPS (port 443). The `ONEAPP_SSL_CHAIN` is optional for the service configuration but may be necessary for the connection verification by the clients.
 
 > [!NOTE]
 > No automatic redirection from HTTP to HTTPS is made, both endpoints are usable the same way.
@@ -44,8 +44,8 @@ For the non-production or development purposes, you can generate your own dedica
 ```
 
 Get the content of files:
-* key.pem for contextualization param ONEAPP_SSL_PRIVKEY
-* certificate.pem for param ONEAPP_SSL_CERT
+* key.pem for contextualization param `ONEAPP_SSL_PRIVKEY`
+* certificate.pem for param `ONEAPP_SSL_CERT`
 
 > [!IMPORTANT]
 > The self-signed certificates are impractical for a production environment! For the serious use, you should get SSL certificates from the trusted certificate authority or use the Let’s Encrypt.
