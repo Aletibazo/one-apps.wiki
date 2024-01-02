@@ -26,8 +26,11 @@ The OpenNebula Apps project offers a comprehensive suite of tools to construct s
   * [Context attributes reference](win_ref)
   * [Developer information](win_dev)
 * OneKE (OpenNebula Kubernetes Edition)
-  * [Release notes](oneke_release)
-  * [Features and usage](oneke_feature)
+  * [Overview](oneke_intro)
+  * [Architecture](oneke_architecture)
+  * [Deployment](oneke_deploy)
+  * [Operations](oneke_ops)
+  * [Troubleshooting](oneke_debug)
 * Virtual Router
   * [Release notes](vr_release)
   * [Features and usage](vr_feature)
