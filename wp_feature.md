@@ -31,7 +31,8 @@ The service listens on the address (or, IP resolved name) defined in ONEAPP_SITE
 ### SSL
 If ONEAPP_SSL_CERT and ONEAPP_SSL_PRIVKEY are set, the service will be configured to listen to both on HTTP (port 80) and secured HTTPS (port 443). The ONEAPP_SSL_CHAIN is optional for the service configuration but may be necessary for the connection verification by the clients.
 
-**Info:** No automatic redirection from HTTP to HTTPS is made, both endpoints are usable the same way.
+> [!NOTE]
+> No automatic redirection from HTTP to HTTPS is made, both endpoints are usable the same way.
 
 ### Self-signed SSL certificate
 For the non-production or development purposes, you can generate your own dedicated SSL certificate following way:
@@ -46,6 +47,6 @@ Get the content of files:
 * key.pem for contextualization param ONEAPP_SSL_PRIVKEY
 * certificate.pem for param ONEAPP_SSL_CERT
 
-**Important**:
-The self-signed certificates are impractical for a production environment! For the serious use, you should get SSL certificates from the trusted certificate authority or use the Let’s Encrypt.
+> [!IMPORTANT]
+> The self-signed certificates are impractical for a production environment! For the serious use, you should get SSL certificates from the trusted certificate authority or use the Let’s Encrypt.
 
