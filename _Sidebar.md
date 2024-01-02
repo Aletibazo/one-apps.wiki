@@ -17,7 +17,7 @@
   * [Developer information](win_dev)
 * OneKE (OpenNebula Kubernetes Edition)
   * [Overview](oneke_intro)
-  * [Features and usage](oneke_feature)
+  * [Architecture](oneke_architecture)
 * Virtual Router
   * [Release notes](vr_release)
   * [Features and usage](vr_feature)
