@@ -21,3 +21,6 @@
 * Virtual Router
   * [Release notes](vr_release)
   * [Features and usage](vr_feature)
+* WordPress
+  * [Release notes](wp_release)
+  * [Features and usage](wp_feature)
