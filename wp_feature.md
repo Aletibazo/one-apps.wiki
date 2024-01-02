@@ -7,7 +7,9 @@ Without any parameters provided, the appliance boots into the web setup wizard a
 
 
 ## Contextualization
-Contextualization parameters provided in the Virtual Machine template controls the initial VM configuration. Except for the common set of parameters supported by every appliance on the OpenNebula Marketplace, there are few specific to the particular service appliance. The parameters should be provided in the CONTEXT section of the Virtual Machine template, read the OpenNebula Management and Operations Guide for more details.
+Contextualization parameters provided in the Virtual Machine template controls the initial VM configuration. Except for the common set of parameters supported by every appliance on the OpenNebula Marketplace, there are few specific to the particular service appliance.
+
+The parameters should be provided in the CONTEXT section of the Virtual Machine template, read the [OpenNebula Management and Operations Guide](https://docs.opennebula.io/stable/management_and_operations) for more details.
 
 | Parameter                          |  Default      | Stage     | Description                       |
 |------------------------------------|---------------|-----------|-----------------------------------|
@@ -48,5 +50,5 @@ Get the content of files:
 * certificate.pem for param `ONEAPP_SSL_CERT`
 
 > [!IMPORTANT]
-> The self-signed certificates are impractical for a production environment! For the serious use, you should get SSL certificates from the trusted certificate authority or use the Let’s Encrypt.
+> The self-signed certificates are impractical for a production environment! For the serious use, you should get SSL certificates from the trusted certificate authority such as [Let’s Encrypt](https://letsencrypt.org/).
 
