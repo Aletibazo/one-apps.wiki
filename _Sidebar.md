@@ -16,7 +16,7 @@
   * [Context attributes reference](win_ref) 
   * [Developer information](win_dev)
 * OneKE (OpenNebula Kubernetes Edition)
-  * [Release notes](oneke_release)
+  * [Overview](oneke_intro)
   * [Features and usage](oneke_feature)
 * Virtual Router
   * [Release notes](vr_release)
