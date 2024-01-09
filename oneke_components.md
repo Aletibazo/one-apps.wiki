@@ -12,60 +12,60 @@ In this section we describe the components that can be installed within a OneKE 
 Longhorn is deployed during the cluster creation from an official Helm chart with the following manifest:
 
 ```yaml
-    ---
-    apiVersion: v1
-    kind: Namespace
-    metadata:
-      name: longhorn-system
-    ---
-    apiVersion: helm.cattle.io/v1
-    kind: HelmChart
-    metadata:
-      name: one-longhorn
-      namespace: kube-system
-    spec:
-      targetNamespace: longhorn-system
-      chartContent: <BASE64 OF A LONGHORN HELM CHART TGZ FILE>
-      valuesContent: |
-        defaultSettings:
-          createDefaultDiskLabeledNodes: true
-          taintToleration: "node.longhorn.io/create-default-disk=true:NoSchedule"
-        longhornManager:
-          tolerations:
-            - key: node.longhorn.io/create-default-disk
-              value: "true"
-              operator: Equal
-              effect: NoSchedule
-        longhornDriver:
-          tolerations:
-            - key: node.longhorn.io/create-default-disk
-              value: "true"
-              operator: Equal
-              effect: NoSchedule
-          nodeSelector:
-            node.longhorn.io/create-default-disk: "true"
-        longhornUI:
-          tolerations:
-            - key: node.longhorn.io/create-default-disk
-              value: "true"
-              operator: Equal
-              effect: NoSchedule
-          nodeSelector:
-            node.longhorn.io/create-default-disk: "true"
-    ---
-    kind: StorageClass
-    apiVersion: storage.k8s.io/v1
-    metadata:
-      name: longhorn-retain
-    provisioner: driver.longhorn.io
-    allowVolumeExpansion: true
-    reclaimPolicy: Retain
-    volumeBindingMode: Immediate
-    parameters:
-      fsType: "ext4"
-      numberOfReplicas: "3"
-      staleReplicaTimeout: "2880"
-      fromBackup: ""
+---
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: longhorn-system
+---
+apiVersion: helm.cattle.io/v1
+kind: HelmChart
+metadata:
+  name: one-longhorn
+  namespace: kube-system
+spec:
+  targetNamespace: longhorn-system
+  chartContent: <BASE64 OF A LONGHORN HELM CHART TGZ FILE>
+  valuesContent: |
+    defaultSettings:
+      createDefaultDiskLabeledNodes: true
+      taintToleration: "node.longhorn.io/create-default-disk=true:NoSchedule"
+    longhornManager:
+      tolerations:
+        - key: node.longhorn.io/create-default-disk
+          value: "true"
+          operator: Equal
+          effect: NoSchedule
+    longhornDriver:
+      tolerations:
+        - key: node.longhorn.io/create-default-disk
+          value: "true"
+          operator: Equal
+          effect: NoSchedule
+      nodeSelector:
+        node.longhorn.io/create-default-disk: "true"
+    longhornUI:
+      tolerations:
+        - key: node.longhorn.io/create-default-disk
+          value: "true"
+          operator: Equal
+          effect: NoSchedule
+      nodeSelector:
+        node.longhorn.io/create-default-disk: "true"
+---
+kind: StorageClass
+apiVersion: storage.k8s.io/v1
+metadata:
+  name: longhorn-retain
+provisioner: driver.longhorn.io
+allowVolumeExpansion: true
+reclaimPolicy: Retain
+volumeBindingMode: Immediate
+parameters:
+  fsType: "ext4"
+  numberOfReplicas: "3"
+  staleReplicaTimeout: "2880"
+  fromBackup: ""
 ```
 
 - A dedicated namespace ``longhorn-system`` is provided.
@@ -73,7 +73,7 @@ Longhorn is deployed during the cluster creation from an official Helm chart wit
   to prevent storage nodes from handling regular workloads.
 - Additional storage class is provided.
 
-> [!IMPORTANT]  
+> [!IMPORTANT]
 > To deploy Longhorn:
 >  - Set ``ONEAPP_K8S_LONGHORN_ENABLED`` to "YES".
 >  - Scale up the ``storage`` role to at least a single VM (or modify the ``Service OneKE 1.27`` template before instantiating).
@@ -83,37 +83,37 @@ Longhorn is deployed during the cluster creation from an official Helm chart wit
 Traefik is deployed during the cluster creation from an official Helm chart with the following manifest:
 
 ```yaml
-    ---
-    apiVersion: v1
-    kind: Namespace
-    metadata:
-      name: traefik-system
-    ---
-    apiVersion: helm.cattle.io/v1
-    kind: HelmChart
-    metadata:
-      name: one-traefik
-      namespace: kube-system
-    spec:
-      targetNamespace: traefik-system
-      chartContent: <BASE64 OF A TRAEFIK HELM CHART TGZ FILE>
-      valuesContent: |
-        deployment:
-          replicas: 2
-        affinity:
-          podAntiAffinity:
-            requiredDuringSchedulingIgnoredDuringExecution:
-              - topologyKey: kubernetes.io/hostname
-                labelSelector:
-                  matchLabels:
-                    app.kubernetes.io/name: traefik
-        service:
-          type: NodePort
-        ports:
-          web:
-            nodePort: 32080
-          websecure:
-            nodePort: 32443
+---
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: traefik-system
+---
+apiVersion: helm.cattle.io/v1
+kind: HelmChart
+metadata:
+  name: one-traefik
+  namespace: kube-system
+spec:
+  targetNamespace: traefik-system
+  chartContent: <BASE64 OF A TRAEFIK HELM CHART TGZ FILE>
+  valuesContent: |
+    deployment:
+      replicas: 2
+    affinity:
+      podAntiAffinity:
+        requiredDuringSchedulingIgnoredDuringExecution:
+          - topologyKey: kubernetes.io/hostname
+            labelSelector:
+              matchLabels:
+                app.kubernetes.io/name: traefik
+    service:
+      type: NodePort
+    ports:
+      web:
+        nodePort: 32080
+      websecure:
+        nodePort: 32443
 ```
 
 - A dedicated namespace ``traefik-system`` is provided.
@@ -135,7 +135,7 @@ graph LR;
     storage[storage<br><hr>eth0:172.20.0.103<br><hr>GW:172.20.0.86<br>DNS:1.1.1.1];
 ```
 
-> [!IMPORTANT]  
+> [!IMPORTANT]
 > To deploy Traefik:
 > - Set ``ONEAPP_K8S_TRAEFIK_ENABLED`` to "YES".
 
@@ -148,27 +148,27 @@ in Cilium can be found in the [official documentation](https://docs.cilium.io/en
 ## Load Balancing (MetalLB)
 
 ```yaml
-    ---
-    apiVersion: v1
-    kind: Namespace
-    metadata:
-      name: metallb-system
-    ---
-    apiVersion: helm.cattle.io/v1
-    kind: HelmChart
-    metadata:
-      name: one-metallb
-      namespace: kube-system
-    spec:
-      targetNamespace: metallb-system
-      chartContent: <BASE64 OF A METALLB HELM CHART TGZ FILE>
-      valuesContent: |
-        controller:
-          image:
-            pullPolicy: IfNotPresent
-        speaker:
-          image:
-            pullPolicy: IfNotPresent
+---
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: metallb-system
+---
+apiVersion: helm.cattle.io/v1
+kind: HelmChart
+metadata:
+  name: one-metallb
+  namespace: kube-system
+spec:
+  targetNamespace: metallb-system
+  chartContent: <BASE64 OF A METALLB HELM CHART TGZ FILE>
+  valuesContent: |
+    controller:
+      image:
+        pullPolicy: IfNotPresent
+    speaker:
+      image:
+        pullPolicy: IfNotPresent
 ```
 
 - A dedicated namespace ``metallb-system`` is provided.
