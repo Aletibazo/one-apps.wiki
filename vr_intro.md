@@ -13,7 +13,7 @@ There are several featurealities the VR brings:
 - [Keepalive LVS Load Balancer,](vr_lvs) so called layer4 switching, a high-performance load-balancing solution.
 - [SDNAT4,](vr_sdnat4) a public to private, private to public IP address mapping (SNAT + DNAT).
 - [DNS,](vr_dns) a DNS recursor (to provide DNS to isolated virtual networks).
-- [DHCP4,](vr_dhcph4) a DHCP server implementation (if the usual contextualization doesn't work for you).
+- [DHCP4,](vr_dhcp4) a DHCP server implementation (if the usual contextualization doesn't work for you).
 
 ## Running inside OneFlow
 
