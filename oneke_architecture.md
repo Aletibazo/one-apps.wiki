@@ -16,17 +16,22 @@ OneKE 1.27 Storage disk
 
 A specific version of OneKE consists of:
 
-- A single OneFlow template `Service OneKE ..` used to instantiate a cluster.
-- VM templates `OneKE .. VNF`, `OneKE ..`, `OneKE .. Storage` used to instantiate VMs.
-- Disk images `OneKE .. OS disk`, `OneKE .. Storage disk` (all Kubernetes nodes are cloned from the `OneKE .. OS disk` image).
+- A single OneFlow template `Service OneKE 1.27` used to instantiate a cluster.
+- VM templates `OneKE 1.27 VNF`, `OneKE 1.27`, `OneKE 1.27 Storage` used to instantiate VMs.
+- Disk images `OneKE 1.27 OS disk`, `OneKE 1.27 Storage disk` (all Kubernetes nodes are cloned from the `OneKE 1.27 OS disk` image).
 
-> :green_book: **Note:** A service template links to VM templates which link to disk images, in such a way that everything is recursively downloaded when importing the Virtual Appliance in the OpenNebula Cloud.
+> [!NOTE]
+> Different versions of OneKE follow the same structure but with different version numbers, e.g. ``Service OneKe 1.24``
 
-## OneFlow Service
+> [!NOTE]
+> A service template links to VM templates which link to disk images, in such a way that everything is recursively downloaded when importing the Virtual Appliance in the OpenNebula Cloud.
 
-The OneKE virtual appliance is implemented as a OneFlow Service. OneFlow allows you to define, execute, and manage multi-tiered applications, known as Services, composed of interconnected Virtual Machines with deployment dependencies between them. Each group of Virtual Machines is deployed and managed as a single entity (called role).
+The OneKE virtual appliance is implemented as a OneFlow Service. OneFlow allows you to define, execute, and manage muli-tiered applications, known as Services, composed of interconnected Virtual Machines with deployment dependencies between them. Each group of Virtual Machines is deployed and managed as a single entity (called role).
 
-> :green_book: **Note:** For a full OneFlow API/template reference, please refer to the [OneFlow Specification](https://docs.opennebula.io/stable/integration_and_development/system_interfaces/appflow_api.html).
+> [!NOTE]
+> For a full OneFlow API/template reference, please refer to the [OneFlow Specification](https://docs.opennebula.io/stable/integration_and_development/system_interfaces/appflow_api.html).
+
+## OneKE Service Roles
 
 OneKE Service comprises four different **Roles**:
 
@@ -35,7 +40,7 @@ OneKE Service comprises four different **Roles**:
 - **Worker**: Nodes to run application workloads
 - **Storage**: Dedicated storage nodes for Persistent Volume replicas
 
-![Image: OneKE Architecture](image-oneke-architecture)
+[[/images/oneke_architecture.png | Architecture of a OneKE cluster]]
 
 To check the roles defined in the service template, use the following command:
 
@@ -179,6 +184,8 @@ root@oneke-ip-172-20-0-101:~# cat /etc/resolv.conf
 nameserver 1.1.1.1
 ```
 
-> :green_book: **Note:**  Please refer to the [Virtual Networks](https://docs.opennebula.io/stable/management_and_operations/network_management/manage_vnets.html) document for more info about networking in OpenNebula.
+> [!NOTE]
+> Please refer to the [Virtual Networks](https://docs.opennebula.io/stable/management_and_operations/network_management/manage_vnets.html) document for more info about networking in OpenNebula.
 
-> :green_book: **Note:** The default gateway on every Kubernetes node is automatically set to the **private** VIP address, which facilitates (NATed) access to the public Internet.
+> [!NOTE]
+> The default gateway on every Kubernetes node is automatically set to the **private** VIP address, which facilitates (NATed) access to the public Internet.
