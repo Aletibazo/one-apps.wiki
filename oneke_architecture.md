@@ -123,15 +123,18 @@ Avoid including VIP addresses within VNET ranges to prevent possible conflicts. 
 | ONEAPP_VROUTER_ETH1_VIP0 | 172.20.0.86 |
 
 ```mermaid
-flowchart LR
-    internet --- vnf
-    vnf --- master & worker & storage
-    internet((Internet))
-    vnf[[vnf<br><hr>eth0:10.2.11.86<br><hr>NAT🔀<br><hr>eth1:172.20.0.68]]
-    master[master<br><hr>eth0:172.20.0.101<br><hr>GW:172.20.0.86<br>DNS:1.1.1.1]
-    worker[worker<br><hr>eth0:172.20.0.102<br><hr>GW:172.20.0.86<br>DNS:1.1.1.1]
-    storage[storage<br><hr>eth0:172.20.0.103<br><hr>GW:172.20.0.86<br>DNS:1.1.1.1]
-
+graph LR;
+    internet --- vnf;
+    vnf --- master & worker & storage;
+    internet((Internet));
+    style vnf text-align:left
+    style master text-align:left
+    style worker text-align:left
+    style storage text-align:left
+    vnf[["vnf (NAT 🔀)"<br><hr>eth0:10.2.11.86<br><hr>eth1:172.20.0.68]];
+    master[master<br><hr>eth0:172.20.0.101<br><hr>GW:172.20.0.86<br>DNS:1.1.1.1];
+    worker[worker<br><hr>eth0:172.20.0.102<br><hr>GW:172.20.0.86<br>DNS:1.1.1.1];
+    storage[storage<br><hr>eth0:172.20.0.103<br><hr>GW:172.20.0.86<br>DNS:1.1.1.1];
 ```
 
 On a leader VNF node IP/NAT configuration will look like these listings:
