@@ -4,7 +4,7 @@ OneKE is available as a Virtual Appliance from the [OpenNebula Public MarketPlac
 
 Let's take a closer look at the **OneKE 1.27** MarketPlace app:
 
-```bash
+```
 $ onemarketapp list -f NAME~'OneKE 1.27' -l NAME --no-header
 OneKE 1.27 Storage
 OneKE 1.27 OS disk
@@ -44,7 +44,7 @@ OneKE Service comprises four different **Roles**:
 
 To check the roles defined in the service template, use the following command:
 
-```bash
+```
 $ oneflow-template show -j 'Service OneKE 1.27' | jq -r '.DOCUMENT.TEMPLATE.BODY.roles[].name'
 vnf
 master
@@ -139,7 +139,7 @@ graph LR;
 
 On a leader VNF node IP/NAT configuration will look like these listings:
 
-```bash
+```
 localhost:~# ip address list
 1: lo: <LOOPBACK,UP,LOWER_UP> mtu 65536 qdisc noqueue state UNKNOWN qlen 1000
     link/loopback 00:00:00:00:00:00 brd 00:00:00:00:00:00
@@ -165,7 +165,7 @@ localhost:~# ip address list
         valid_lft forever preferred_lft forever
 ```
 
-```bash
+```
 localhost:~# iptables -t nat -vnL POSTROUTING
 Chain POSTROUTING (policy ACCEPT 20778 packets, 1247K bytes)
  pkts bytes target     prot opt in     out     source               destination
@@ -174,7 +174,7 @@ Chain POSTROUTING (policy ACCEPT 20778 packets, 1247K bytes)
 
 On Kubernetes nodes the Routing/DNS configuration will look like these listings:
 
-```bash
+```
 root@oneke-ip-172-20-0-101:~# ip route list
 default via 172.20.0.86 dev eth0
 10.42.0.0/24 via 10.42.0.166 dev cilium_host src 10.42.0.166
@@ -183,7 +183,7 @@ default via 172.20.0.86 dev eth0
 172.20.0.0/24 dev eth0 proto kernel scope link src 172.20.0.101
 ```
 
-```bash
+```
 root@oneke-ip-172-20-0-101:~# cat /etc/resolv.conf
 nameserver 1.1.1.1
 ```
