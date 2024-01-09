@@ -1,6 +1,6 @@
 [//]: # ( vim: set wrap : )
 
-# Keepalived: LVS LoadBalancer
+# Keepalived: LVS Load Balancer
 
 | Parameter                               | Default        | Description                                                          |
 |-----------------------------------------|----------------|----------------------------------------------------------------------|
