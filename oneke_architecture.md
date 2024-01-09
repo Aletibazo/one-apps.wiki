@@ -140,8 +140,6 @@ graph LR;
 On a leader VNF node IP/NAT configuration will look like these listings:
 
 ```bash
-localhost:~# auto
-
 localhost:~# ip address list
 1: lo: <LOOPBACK,UP,LOWER_UP> mtu 65536 qdisc noqueue state UNKNOWN qlen 1000
     link/loopback 00:00:00:00:00:00 brd 00:00:00:00:00:00
@@ -168,8 +166,6 @@ localhost:~# ip address list
 ```
 
 ```bash
-localhost:~# auto
-
 localhost:~# iptables -t nat -vnL POSTROUTING
 Chain POSTROUTING (policy ACCEPT 20778 packets, 1247K bytes)
  pkts bytes target     prot opt in     out     source               destination
@@ -179,8 +175,6 @@ Chain POSTROUTING (policy ACCEPT 20778 packets, 1247K bytes)
 On Kubernetes nodes the Routing/DNS configuration will look like these listings:
 
 ```bash
-root@oneke-ip-172-20-0-101:~# auto
-
 root@oneke-ip-172-20-0-101:~# ip route list
 default via 172.20.0.86 dev eth0
 10.42.0.0/24 via 10.42.0.166 dev cilium_host src 10.42.0.166
@@ -190,8 +184,6 @@ default via 172.20.0.86 dev eth0
 ```
 
 ```bash
-root@oneke-ip-172-20-0-101:~# auto
-
 root@oneke-ip-172-20-0-101:~# cat /etc/resolv.conf
 nameserver 1.1.1.1
 ```
