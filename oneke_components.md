@@ -1,6 +1,6 @@
 # Kubernetes Components
 
-In this section we describe the components that can be installed within a OneKE cluster:
+In this section we describe the components that can be activated within a OneKE cluster:
 - Persistence (Longhorn)
 - Ingress Controller (Traefik)
 - Load Balancing (Cilium)
