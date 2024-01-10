@@ -2,22 +2,6 @@
 
 # HAProxy Load Balancer
 
-| Parameter                                     | Default  | Description                                                      |
-|-----------------------------------------------|----------|------------------------------------------------------------------|
-| `ONEAPP_VNF_HAPROXY_ENABLED`                  | `NO`     | Enable/Disable HAProxy feature (`YES/NO`)                        |
-| `ONEAPP_VNF_HAPROXY_ONEGATE_ENABLED`          | `NO`     | Enable/Disable dynamic backends via OneGate (`YES/NO`)           |
-| `ONEAPP_VNF_HAPROXY_INTERFACES`               | all NICs | List of NICs to listen on (`<[!]ethX> ...`)                      |
-| `ONEAPP_VNF_HAPROXY_REFRESH_RATE`             | `30`     | Refresh rate between updates of the pool of backends (`seconds`) |
-|                                               |          |                                                                  |
-| `ONEAPP_VNF_HAPROXY_LB[0-9]_IP`               | none     | **Mandatory**: Load balanced IP address                          |
-| `ONEAPP_VNF_HAPROXY_LB[0-9]_PORT`             | none     | **Mandatory**: IP port to specify connection                     |
-| `ONEAPP_VNF_HAPROXY_LB[0-9]_SERVER[0-9]_HOST` | none     | Backend address (`IP or hostname`)                               |
-| `ONEAPP_VNF_HAPROXY_LB[0-9]_SERVER[0-9]_PORT` | none     | Backend port                                                     |
-|                                               |          |                                                                  |
-| `ONEGATE_HAPROXY_LB[0-9]_IP`                  | none     | **Mandatory**: The load balanced IP address                      |
-| `ONEGATE_HAPROXY_LB[0-9]_PORT`                | none     | **Mandatory**: The load balanced IP port                         |
-| `ONEGATE_HAPROXY_LB[0-9]_SERVER_HOST`         | none     | Backend address (`IP or hostname`)                               |
-| `ONEGATE_HAPROXY_LB[0-9]_SERVER_PORT`         | none     | Backend port                                                     |
 
 To define a **static** LB:
 
@@ -71,3 +55,21 @@ $ onegate vm update --data "ONEGATE_HAPROXY_LB0_SERVER_PORT=8080"
 > [!NOTE]
 > You can define backends statically and dynamically at the same time, they will be merged together.
 
+## Context Configuration Attributes
+
+| Parameter                                     | Default  | Description                                                      |
+|:----------------------------------------------|:---------|:-----------------------------------------------------------------|
+| `ONEAPP_VNF_HAPROXY_ENABLED`                  | `NO`     | Enable/Disable HAProxy feature (`YES/NO`)                        |
+| `ONEAPP_VNF_HAPROXY_ONEGATE_ENABLED`          | `NO`     | Enable/Disable dynamic backends via OneGate (`YES/NO`)           |
+| `ONEAPP_VNF_HAPROXY_INTERFACES`               | all NICs | List of NICs to listen on (`<[!]ethX> ...`)                      |
+| `ONEAPP_VNF_HAPROXY_REFRESH_RATE`             | `30`     | Refresh rate between updates of the pool of backends (`seconds`) |
+|                                               |          |                                                                  |
+| `ONEAPP_VNF_HAPROXY_LB[0-9]_IP`               | none     | **Mandatory**: Load balanced IP address                          |
+| `ONEAPP_VNF_HAPROXY_LB[0-9]_PORT`             | none     | **Mandatory**: IP port to specify connection                     |
+| `ONEAPP_VNF_HAPROXY_LB[0-9]_SERVER[0-9]_HOST` | none     | Backend address (`IP or hostname`)                               |
+| `ONEAPP_VNF_HAPROXY_LB[0-9]_SERVER[0-9]_PORT` | none     | Backend port                                                     |
+|                                               |          |                                                                  |
+| `ONEGATE_HAPROXY_LB[0-9]_IP`                  | none     | **Mandatory**: The load balanced IP address                      |
+| `ONEGATE_HAPROXY_LB[0-9]_PORT`                | none     | **Mandatory**: The load balanced IP port                         |
+| `ONEGATE_HAPROXY_LB[0-9]_SERVER_HOST`         | none     | Backend address (`IP or hostname`)                               |
+| `ONEGATE_HAPROXY_LB[0-9]_SERVER_PORT`         | none     | Backend port                                                     |
