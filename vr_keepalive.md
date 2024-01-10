@@ -2,25 +2,6 @@
 
 # Keepalived: Virtual Router Failover
 
-| Parameter                             | Default                        | Description                                         |
-|---------------------------------------|--------------------------------|-----------------------------------------------------|
-| `VROUTER_ID`                          | none                           | VR ID in OpenNebula database                        |
-| `VROUTER_KEEPALIVED_ID`               | none                           | ID used as **virtual_router_id** (`1-255`)          |
-| `VROUTER_KEEPALIVED_PASSWORD`         | none                           | Global VR password (`max 8 characters`)             |
-| `ETHx_VROUTER_IP`                     | none                           | VIP for ethX                                        |
-| `ETHx_VROUTER_MANAGEMENT`             | none                           | Set ethX a management interface (`YES/NO`)          |
-| `ONEAPP_VROUTER_ETHx_VIP<0-9>`        | none                           | Extra VIPs for ethX                                 |
-|                                       |                                |                                                     |
-| `ONEAPP_VNF_KEEPALIVED_INTERFACES`    | all NICs                       | List of managed NICs (`<[!]ethX> ...`)              |
-| `ONEAPP_VNF_KEEPALIVED_PASSWORD`      | VROUTER_KEEPALIVED_PASSWORD    | Global VR password (`max 8 characters`)             |
-| `ONEAPP_VNF_KEEPALIVED_PRIORITY`      | `100`                          | Global VR numerical priority                        |
-| `ONEAPP_VNF_KEEPALIVED_VRID`          | VROUTER_KEEPALIVED_ID          | ID used as **virtual_router_id** (`1-255`)          |
-| `ONEAPP_VNF_KEEPALIVED_INTERVAL`      | `1`                            | Global advertising interval (`seconds`)             |
-| `ONEAPP_VNF_KEEPALIVED_ETHx_PASSWORD` | ONEAPP_VNF_KEEPALIVED_PASSWORD | VR password for ethX (`max 8 characters`)           |
-| `ONEAPP_VNF_KEEPALIVED_ETHx_PRIORITY` | ONEAPP_VNF_KEEPALIVED_PRIORITY | VR numerical priority for ethX                      |
-| `ONEAPP_VNF_KEEPALIVED_ETHx_VRID`     | ONEAPP_VNF_KEEPALIVED_VRID     | ID used as **virtual_router_id** for ethX (`1-255`) |
-| `ONEAPP_VNF_KEEPALIVED_ETHx_INTERVAL` | ONEAPP_VNF_KEEPALIVED_INTERVAL | Advertising interval for ethX (`seconds`)           |
-
 VRRP in Keepalived requires a stable network (preferably private), at least one network interface (NIC) and at least one `virtual_router_id` to operate. You can create 0, 1 or multiple `Service Virtual Router` instances, they are all attached to exactly the same VNETs and have exactly the same VM template contents (including the `CONTEXT` section).
 
 > [!NOTE]
@@ -37,3 +18,36 @@ Upon instantiation OpenNebula (in addition to VM template contents) injects addi
 
 > [!NOTE]
 > Since OpenNebula 6.8.2+ there is a related feature "floating only", i.e. `FLOATING_ONLY = "YES"` attached to a NIC section (`NIC = [ ..., FLOATING_ONLY = "YES", ... ]`). When enabled, VR gets the VIP, but no other IP addresses are taken from the AR (this is ideal for **public** VNETs).
+
+## OpenNebula Virtual Router Attributes
+
+
+## Context Attributes
+
+### Module Configuration Attributes
+
+| Parameter                             | Default                        | Description                                         |
+|---------------------------------------|--------------------------------|-----------------------------------------------------|
+| `ONEAPP_VROUTER_ETHx_VIP<0-9>`        | none                           | Extra VIPs for ethX                                 |
+|                                       |                                |                                                     |
+| `ONEAPP_VNF_KEEPALIVED_INTERFACES`    | all NICs                       | List of managed NICs (`<[!]ethX> ...`)              |
+| `ONEAPP_VNF_KEEPALIVED_PASSWORD`      | VROUTER_KEEPALIVED_PASSWORD    | Global VR password (`max 8 characters`)             |
+| `ONEAPP_VNF_KEEPALIVED_PRIORITY`      | `100`                          | Global VR numerical priority                        |
+| `ONEAPP_VNF_KEEPALIVED_VRID`          | VROUTER_KEEPALIVED_ID          | ID used as **virtual_router_id** (`1-255`)          |
+| `ONEAPP_VNF_KEEPALIVED_INTERVAL`      | `1`                            | Global advertising interval (`seconds`)             |
+| `ONEAPP_VNF_KEEPALIVED_ETHx_PASSWORD` | ONEAPP_VNF_KEEPALIVED_PASSWORD | VR password for ethX (`max 8 characters`)           |
+| `ONEAPP_VNF_KEEPALIVED_ETHx_PRIORITY` | ONEAPP_VNF_KEEPALIVED_PRIORITY | VR numerical priority for ethX                      |
+| `ONEAPP_VNF_KEEPALIVED_ETHx_VRID`     | ONEAPP_VNF_KEEPALIVED_VRID     | ID used as **virtual_router_id** for ethX (`1-255`) |
+| `ONEAPP_VNF_KEEPALIVED_ETHx_INTERVAL` | ONEAPP_VNF_KEEPALIVED_INTERVAL | Advertising interval for ethX (`seconds`)           |
+
+### OpenNebula Context Attributes
+
+These attributes are automatically set by OpenNebula core from the Virtual Network allocation for each NIC and the Virtual Router template.
+
+| Parameter                             | Description                                         |
+|---------------------------------------|-----------------------------------------------------|
+| `VROUTER_ID`                          | VR ID in OpenNebula database                        |
+| `VROUTER_KEEPALIVED_ID`               | ID used as **virtual_router_id** (`1-255`)          |
+| `ETHx_VROUTER_IP`                     | VIP for ethX                                        |
+| `ETHx_VROUTER_MANAGEMENT`             | Set ethX a management interface (`YES/NO`)          |
+| `VROUTER_KEEPALIVED_PASSWORD`         | Global VR password (`max 8 characters`)             |
