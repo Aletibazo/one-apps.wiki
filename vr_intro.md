@@ -15,7 +15,7 @@ There are several featurealities the VR brings:
 - [DNS,](vr_dns) a DNS recursor (to provide DNS to isolated virtual networks).
 - [DHCP4,](vr_dhcp4) a DHCP server implementation (if the usual contextualization doesn't work for you).
 
-## Running Modes for the Virtual Routers
+## Running Modes for the Virtual Router Appliance
 
 
 The Virtual Router can be used in two different ways:
