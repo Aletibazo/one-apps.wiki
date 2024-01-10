@@ -15,12 +15,18 @@ There are several featurealities the VR brings:
 - [DNS,](vr_dns) a DNS recursor (to provide DNS to isolated virtual networks).
 - [DHCP4,](vr_dhcp4) a DHCP server implementation (if the usual contextualization doesn't work for you).
 
-## Running inside OneFlow
+## Running Modes for the Virtual Routers
 
-The VR image can be deployed as a normal VM or even inside an OneFlow service.
 
-> [!NOTE]
-> When running as a VM, variables `ONEAPP_VNF_KEEPALIVED_VRID` or `ONEAPP_VNF_KEEPALIVED_ETHx_VRID` **must** be provided manually. [See the failover section for more information](vr_keepalive)
+The Virtual Router can be used in two different ways:
 
-> [!NOTE]
-> When running inside OneFlow, both **dynamic** HAProxy / LVS features source their config from OneFlow (via OneGate) instead. In such case (unlike the VR mode), there is **no** requirement of setting `CONTEXT = [ ..., BACKEND = "YES", ... ]` for each backend VM. See [the HAProxy section](vr_haproxy) and [the LVS section](vr_lvs) for more information.
+* As an OpenNebula Virtual Router. In this mode all the relevant variables can be set by OpenNebula and properly interpolated by the contextualization process.
+
+* As a regular Virtual Machine, either as part of a OneFlow service role or as a standalone VM. In this case, there are some limitations for some of the Virtual Router modules. See the table below.
+
+| Module | Virtual Router Attribute | OneFlow Service Role | Standalone VM |
+|--------|--------------------------|--------------------- | ------------- |
+| [Keepalive Failover](vr_keepalive) | `ONEAPP_VNF_KEEPALIVED_VRID` | The virtual router ID is generated from the Flow service ID | Should not be used for single VMs |
+| [Keepalive LVS](vr_lvs) and [HAProxy](vr_haproxy) | `ONEAPP_VNF_LB[0-9]_IP` | Can use ETHx_IPy | Same as OneFlow |
+| | `BACKEND` | there is **no** requirement of setting `BACKEND = "YES"` in `CONTEXT` for each backend VM | Needs to set `BACKEND="YES"` in `CONTEXT` for each backend VM |
+| :exclamation:   TODO Others | :exclamation:  | :exclamation: | :exclamation: |
