@@ -2,12 +2,6 @@
 
 # SDNAT4
 
-| Parameter                        | Default | Description                                                                  |
-|----------------------------------|---------|------------------------------------------------------------------------------|
-| `ONEAPP_VNF_SDNAT4_ENABLED`      | `NO`    | Enable/Disable SNAT/DNAT feature (`YES/NO`)                                  |
-| `ONEAPP_VNF_SDNAT4_INTERFACES`   | none    | **Mandatory**: List of NICs among which to detect mappings (`<[!]ethX> ...`) |
-| `ONEAPP_VNF_SDNAT4_REFRESH_RATE` | `30`    | Refresh rate between updates of the mapping rules (`seconds`)                |
-
 This feature maps (1:1) **public** IP addresses to **private** IP addresses, defining both SNAT and DNAT rules in `iptables`.
 
 For example, when three NICs (`eth0`, `eth1`, `eth2`) are attached to a VR:
@@ -70,3 +64,11 @@ $ ssh root@10.2.11.201 ip addr show eth0
     inet6 fe80::acff:fe14:80/64 scope link
        valid_lft forever preferred_lft forever
 ```
+
+## Context Configuration Attributes
+
+| Parameter                        | Default | Description                                                                  |
+|:---------------------------------|:--------|:-----------------------------------------------------------------------------|
+| `ONEAPP_VNF_SDNAT4_ENABLED`      | `NO`    | Enable/Disable SNAT/DNAT feature (`YES/NO`)                                  |
+| `ONEAPP_VNF_SDNAT4_INTERFACES`   | none    | **Mandatory**: List of NICs among which to detect mappings (`<[!]ethX> ...`) |
+| `ONEAPP_VNF_SDNAT4_REFRESH_RATE` | `30`    | Refresh rate between updates of the mapping rules (`seconds`)                |
