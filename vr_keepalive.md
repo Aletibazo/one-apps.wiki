@@ -7,7 +7,7 @@ VRRP in Keepalived requires a stable network (preferably private), at least one 
 > [!NOTE]
 > If you want to update multiple, existing VR instances, you have to do it one-by-one.
 
-Upon instantiation OpenNebula (in addition to VM template contents) injects additional context variables:
+Upon instantiation OpenNebula (in addition to VM template contents) injects additional context variables, see below:
 
 - `VROUTER_ID` just the id in OpenNebula's database to identify the VR.
 - `VROUTER_KEEPALIVED_ID` it's the corresponding `virtual_router_id` used by VRRP.
@@ -48,6 +48,7 @@ These attributes are automatically set by OpenNebula core from the Virtual Netwo
 |---------------------------------------|-----------------------------------------------------|
 | `VROUTER_ID`                          | VR ID in OpenNebula database                        |
 | `VROUTER_KEEPALIVED_ID`               | ID used as **virtual_router_id** (`1-255`)          |
+| `VROUTER_KEEPALIVED_PASSWORD`         | Global VR password (`max 8 characters`)             |
 | `ETHx_VROUTER_IP`                     | VIP for ethX                                        |
 | `ETHx_VROUTER_MANAGEMENT`             | Set ethX a management interface (`YES/NO`)          |
-| `VROUTER_KEEPALIVED_PASSWORD`         | Global VR password (`max 8 characters`)             |
+
