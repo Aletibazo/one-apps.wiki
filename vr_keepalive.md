@@ -28,8 +28,7 @@ Upon instantiation OpenNebula (in addition to VM template contents) injects addi
 
 | Parameter                             | Default                        | Description                                         |
 |---------------------------------------|--------------------------------|-----------------------------------------------------|
-| `ONEAPP_VROUTER_ETHx_VIP<0-9>`        | none                           | Extra VIPs for ethX                                 |
-|                                       |                                |                                                     |
+| `ONEAPP_VROUTER_ETHx_VIP<0-9>`        | `ETHx_VROUTER_IP`              | VIPs for ethX, can use ETHx_IP for non OpenNebula Virtual Routers |
 | `ONEAPP_VNF_KEEPALIVED_INTERFACES`    | all NICs                       | List of managed NICs (`<[!]ethX> ...`)              |
 | `ONEAPP_VNF_KEEPALIVED_PASSWORD`      | VROUTER_KEEPALIVED_PASSWORD    | Global VR password (`max 8 characters`)             |
 | `ONEAPP_VNF_KEEPALIVED_PRIORITY`      | `100`                          | Global VR numerical priority                        |
