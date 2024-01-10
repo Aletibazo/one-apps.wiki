@@ -42,7 +42,7 @@ Upon instantiation OpenNebula (in addition to VM template contents) injects addi
 
 ### OpenNebula Context Attributes
 
-These attributes are automatically set by OpenNebula core from the Virtual Network allocation for each NIC and the Virtual Router template.
+These attributes are automatically set by OpenNebula from the Virtual Network allocation for each NIC and the Virtual Router template.
 
 | Parameter                             | Description                                         |
 |---------------------------------------|-----------------------------------------------------|
