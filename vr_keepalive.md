@@ -19,9 +19,6 @@ Upon instantiation OpenNebula (in addition to VM template contents) injects addi
 > [!NOTE]
 > Since OpenNebula 6.8.2+ there is a related feature "floating only", i.e. `FLOATING_ONLY = "YES"` attached to a NIC section (`NIC = [ ..., FLOATING_ONLY = "YES", ... ]`). When enabled, VR gets the VIP, but no other IP addresses are taken from the AR (this is ideal for **public** VNETs).
 
-## OpenNebula Virtual Router Attributes
-
-
 ## Context Attributes
 
 ### Module Configuration Attributes
@@ -40,7 +37,7 @@ Upon instantiation OpenNebula (in addition to VM template contents) injects addi
 | `ONEAPP_VNF_KEEPALIVED_ETHx_VRID`     | ONEAPP_VNF_KEEPALIVED_VRID     | ID used as **virtual_router_id** for ethX (`1-255`) |
 | `ONEAPP_VNF_KEEPALIVED_ETHx_INTERVAL` | ONEAPP_VNF_KEEPALIVED_INTERVAL | Advertising interval for ethX (`seconds`)           |
 
-### OpenNebula Context Attributes
+### OpenNebula Attributes
 
 These attributes are automatically set by OpenNebula from the Virtual Network allocation for each NIC and the Virtual Router template.
 
