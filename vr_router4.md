@@ -26,7 +26,7 @@ net.ipv4.conf.eth0.forwarding = 1
 net.ipv4.conf.eth1.forwarding = 1
 net.ipv4.conf.eth2.forwarding = 0
 ```
-## Module Context Configuration Attributes 
+## Context Configuration Attributes 
 
 | Parameter                       | Default  | Description                              |
 | :---                            | :---     | :---                                     |
