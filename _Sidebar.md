@@ -43,4 +43,5 @@
   * [Glossary](vr_glossary)
 * WordPress
   * [Release notes](wp_release)
+  * [Overview](wp_intro)
   * [Features and usage](wp_feature)
