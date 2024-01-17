@@ -4,6 +4,10 @@ The public [OpenNebula Marketplace](https://marketplace.opennebula.io/) includes
 
 No security credentials are persisted in the distributed appliances. Initial passwords are provided via the contextualization parameters or are dynamically generated for each new virtual machine. No two virtual machines with default contextualization parameters share the same passwords or database credentials.
 
+## Managing MarketPlace Appliances
+
+[In the following link](https://docs.opennebula.io/stable/marketplace/appliances/marketapps.html) you can find all the information about how to manage (browse, download and instantiate) a MarketPlace App from OpenNebula. The documentation in this project is dedicated to specific information of each App, as well as to describe the details about their internal operation.
+
 ## Appliance Life Cycle
 
 Every appliance goes through the following stages:
