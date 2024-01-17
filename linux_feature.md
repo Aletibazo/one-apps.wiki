@@ -8,6 +8,19 @@ The OpenNebula contextualization process plays a pivotal role in configuring var
 * Resize disk partitions as needed.
 * Execute custom actions during boot.
 
+Configuration parameters are passed to the contextualization packages through the ``CONTEXT`` attribute of the virtual machine. The most common attributes are network configuration, user credentials or startup scripts. These parameters can be both added using the CLI to the template or using Sunstone Template wizard. Here is an example of the context section using the CLI:
+
+```dosini
+
+    CONTEXT = [
+        TOKEN = "YES",
+        NETWORK = "YES",
+        SSH_PUBLIC_KEY = "$USER[SSH_PUBLIC_KEY]",
+        START_SCRIPT = "yum install -y ntpdate"
+    ]
+```
+
+
 
 ## Network Configuration
 
