@@ -30,7 +30,7 @@ The OpenNebula Apps project offers a comprehensive suite of tools to construct s
   * [Overview](oneke_intro)
   * [Architecture](oneke_architecture)
   * [Kubernetes Components](oneke_components)
-    * [Storate Persistence](oneke_longhorn)
+    * [Persistent Storage](oneke_longhorn)
     * [Ingress Controller](oneke_traefik)
     * [Load Balancing](oneke_lb)
   * [Deploying a OneKE cluster](oneke_deploy)
