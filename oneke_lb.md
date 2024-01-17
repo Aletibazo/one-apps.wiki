@@ -4,13 +4,13 @@ OneKE includes to load balancing componentes:
   - Cilium
   - MetalLB
 
-## Load Balancing (Cilium)
+## Cilium
 
 When ``ONEAPP_K8S_CNI_PLUGIN`` is set to "cilium" and ``ONEAPP_K8S_CILIUM_RANGE`` is specified (for example "172.20.0.240/28"),
 then OneKE should be capable of deploying LoadBalancer services (without MetalLB). More information on how to use BGP load-balancers
 in Cilium can be found in the [official documentation](https://docs.cilium.io/en/stable/network/lb-ipam).
 
-## Load Balancing (MetalLB)
+## MetalLB
 
 ```yaml
 ---
