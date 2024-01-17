@@ -1,10 +1,10 @@
-Without any parameters provided, the appliance boots into the web setup wizard and user has to finish the WordPress initial configuration manually in the browser. This part can be automated (as part of the bootstrap process) with [contextualization](#contextualization) parameters.
-
+The appliance comes with a preinstalled [WordPress](https://wordpress.org/) service, and includes the following features:
 
 * Deployed in 3 stages (install, configure, bootstrap)
 * Based on the latest AlmaLinux 8 Linux distribution (for x86-64).
 * No default login (local or SSH) password - must be provided via contextualization
 
+In this guide you'll learn how to use the contextualization attributes to automate the setup and configuration of your WordPress instances.
 
 ## Contextualization
 Contextualization parameters provided in the Virtual Machine template controls the initial VM configuration. Except for the common set of parameters supported by every appliance on the OpenNebula Marketplace, there are few specific to the particular service appliance.
