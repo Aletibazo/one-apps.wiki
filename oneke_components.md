@@ -1,7 +1,7 @@
 # Kubernetes Components
 
 In this section we describe the components that can be activated within a OneKE cluster:
-- [Persistent Storage (Longhorn)](one_longhorn)
+- [Persistent Storage (Longhorn)](oneke_longhorn)
 - [Ingress Controller (Traefik)](oneke_traefik)
 - [Load Balancing (Cilium and )](oneke_lb)
 - Cleanup Routine (One-Cleaner)
