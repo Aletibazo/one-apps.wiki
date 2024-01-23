@@ -140,7 +140,7 @@ The following `CONTEXT` attributes allow configuring additional guest aspects:
 - `TIMEZONE`: Specifies the time zone to set, matching the zone file name relative to `/usr/share/zoneinfo/` (e.g., `US/Central`).
 - `SET_HOSTNAME`: Sets the VM hostname. Alternatively, add `DNS_HOSTNAME = "YES"` to set the VM hostname to the reverse DNS name from the first IP.
 
-## OneGate Token
+## OneGate Client
 
 OpenNebula offers a centralized service to share data between Virtual Machines and the main daemon. To access this service, the VM requires a security token. Simply add `TOKEN = "YES"` in the contextualization section to include it.
 
