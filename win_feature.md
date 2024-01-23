@@ -81,6 +81,10 @@ The following `CONTEXT` attributes allow configuring additional guest aspects:
 - `TIMEZONE`: Specifies the time zone to set, matching the zone file name relative to `/usr/share/zoneinfo/` (e.g., `US/Central`).
 - `SET_HOSTNAME`: Sets the VM hostname. Alternatively, add `DNS_HOSTNAME = "YES"` to set the VM hostname to the reverse DNS name from the first IP.
 
-## OneGate Token
+## OneGate Client
 
-OpenNebula offers a centralized service to share data between Virtual Machines and the main daemon. To access this service, the VM requires a security token. Simply add `TOKEN = "YES"` in the contextualization section to include it.
+OpenNebula offers [a centralized service](https://docs.opennebula.io/stable/management_and_operations/multivm_service_management/onegate_usage.html?#onegate-usage) to share data between Virtual Machines and the main daemon. You can tailor the interaction between the onegate client in the VM and the onegate server by using several parameters in the CONTEXT section
+
+- `TOKEN`: When set to `YES` it adds a security token for the VM to authenticate in the onegate server.
+- `ONEGATE_ENDPOINT`: The URL where the onegate server is running. OpenNebula will automatically add this variable if `TOKEN=YES` is set. Defaults to `http://169.254.16.9:5030`. The value is loaded from [/etc/one/oned.conf](https://github.com/OpenNebula/one/blob/release-6.8.0/share/etc/oned.conf#L799).
+- `REPORT_READY`: When set to `YES` the onegate client will report the VM to be `READY` to the onegate client. This is useful for the [oneflow service](https://docs.opennebula.io/6.8/management_and_operations/multivm_service_management/appflow_use_cli.html#oneflow-services-management) to determine when a VM is RUNNING as the VM might be RUNNING from the perspective of the hypervisor, but still booting and or configuring important services, like the `one-context` daemon.

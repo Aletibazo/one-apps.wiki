@@ -141,8 +141,14 @@ The following `CONTEXT` attributes allow configuring additional guest aspects:
 - `SET_HOSTNAME`: Sets the VM hostname. Alternatively, add `DNS_HOSTNAME = "YES"` to set the VM hostname to the reverse DNS name from the first IP.
 
 ## OneGate Client
+OpenNebula offers [a centralized service](https://docs.opennebula.io/stable/management_and_operations/multivm_service_management/onegate_usage.html?#onegate-usage) to share data between Virtual Machines and the main daemon. You can tailor the interaction between the onegate client in the VM and the onegate server by using several parameters in the CONTEXT section
 
-OpenNebula offers a centralized service to share data between Virtual Machines and the main daemon. To access this service, the VM requires a security token. Simply add `TOKEN = "YES"` in the contextualization section to include it.
+- `TOKEN`: When set to `YES` it adds a security for the VM to authenticate in the onegate server.
+- `ONEGATE_ENDPOINT`: The URL where the onegate server is running. OpenNebula will automatically add this variable if `TOKEN=YES` is set. Defaults to `http://169.254.16.9:5030`. The value is loaded from [/etc/one/oned.conf](https://github.com/OpenNebula/one/blob/release-6.8.0/share/etc/oned.conf#L799).
+- `REPORT_READY`: When set to `YES` the onegate client will report the VM to be `READY` to the onegate client. This is useful for the [oneflow service](https://docs.opennebula.io/6.8/management_and_operations/multivm_service_management/appflow_use_cli.html#oneflow-services-management) to determine when a VM is RUNNING as the VM might be RUNNING from the perspective of the hypervisor, but still booting and or configuring important services, like the `one-context` daemon.
+- `READY_SCRIPT`: When the variable is defined, the `REPORT_READY` functionality will only be used after the contents of the variable are succesfully executed. It is useful to customize your appliance readiness. For example `READY_SCRIPT="nc -vz localhost 8000"` will only return 0 if the port 8000 is up.
+- `RETRY_COUNT`: Amount of attempts to try `REPORT_READY`. Defaults to 3.
+- `RETRY_INTERVAL`: How long to to wait between each attempt. Defaults to 1 second.
 
 ## Re-contextualization a VM Guest
 
