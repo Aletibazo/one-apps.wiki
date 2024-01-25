@@ -49,4 +49,7 @@ CONTEXT = [
 | `ONEAPP_VNF_DNS_ALLOWED_NETWORKS` | all SNs  | Client networks from which is allowed to make queries (`<network>/<prefix> ...`) |
 | `ONEAPP_VNF_DNS_TCP_DISABLED`     | `NO`     | Enable/Disable service over TCP (`YES/NO`)                                       |
 | `ONEAPP_VNF_DNS_UDP_DISABLED`     | `NO`     | Enable/Disable service over UDP (`YES/NO`)                                       |
-| `ONEAPP_VNF_DNS_CLUSTER_DOMAIN`   | `vr`     | Expose `ipX.ethY.vr`, `vipX.ethY.vr` and `epX.ethY.vr` DNS **local-zone** names    |
+| `ONEAPP_VNF_DNS_CLUSTER_DOMAIN`   | `vr`     | Expose `ipX.ethY.vr`, `vipX.ethY.vr` and `epX.ethY.vr` DNS **local-zone** names  |
+
+> [!NOTE]
+> The `epX.ethY.vr` **local-zone** names are constructed from the other two `ipX.ethY.vr` and `vipX.ethY.vr`, where VIP ones always take precedence. For example, when `ip0.eth0.vr` = `1.2.3.4` and `vip0.eth0.vr` = `1.2.3.254` then `ep0.eth0.vr` (endpoint0) is **always** set to `1.2.3.254`. 
