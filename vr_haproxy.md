@@ -11,7 +11,7 @@ CONTEXT = [
   ONEAPP_VNF_HAPROXY_ENABLED         = "YES",
   ONEAPP_VNF_HAPROXY_ONEGATE_ENABLED = "NO", # Disable "dynamic" load-balancing.
 
-  ONEAPP_VNF_HAPROXY_LB0_IP   = "<ONEAPP_VROUTER_ETH0_VIP0>", # Interpolate the first VIP (assuming `ETH0_VROUTER_IP` has been defined).
+  ONEAPP_VNF_HAPROXY_LB0_IP   = "<ETH0_VIP0>", # Interpolate the first VIP (assuming `ETH0_VROUTER_IP` has been defined).
   ONEAPP_VNF_HAPROXY_LB0_PORT = "80",
 
   ONEGATE_VNF_HAPROXY_LB0_SERVER0_HOST = "172.20.0.104",
@@ -28,7 +28,7 @@ CONTEXT = [
   ONEAPP_VNF_HAPROXY_ENABLED         = "YES",
   ONEAPP_VNF_HAPROXY_ONEGATE_ENABLED = "YES", # Enable "dynamic" load-balancing.
 
-  ONEAPP_VNF_HAPROXY_LB0_IP   = "<ONEAPP_VROUTER_ETH0_VIP0>", # Interpolate the first VIP (assuming `ETH0_VROUTER_IP` has been defined).
+  ONEAPP_VNF_HAPROXY_LB0_IP   = "<ETH0_VIP0>", # Interpolate the first VIP (assuming `ETH0_VROUTER_IP` has been defined).
   ONEAPP_VNF_HAPROXY_LB0_PORT = "80",
   ...
 ]
@@ -37,7 +37,7 @@ CONTEXT = [
 To dynamically add a backend, execute from inside of the backend VM:
 
 ```shell
-$ onegate vm update --data "ONEGATE_HAPROXY_LB0_IP=<ONEAPP_VROUTER_ETH0_VIP0>" # Interpolate the first VIP.
+$ onegate vm update --data "ONEGATE_HAPROXY_LB0_IP=<ETH0_VIP0>" # Interpolate the first VIP.
 $ onegate vm update --data "ONEGATE_HAPROXY_LB0_PORT=80"
 $ onegate vm update --data "ONEGATE_HAPROXY_LB0_SERVER_HOST=172.20.0.104"
 $ onegate vm update --data "ONEGATE_HAPROXY_LB0_SERVER_PORT=8080"
