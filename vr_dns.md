@@ -49,3 +49,4 @@ CONTEXT = [
 | `ONEAPP_VNF_DNS_ALLOWED_NETWORKS` | all SNs  | Client networks from which is allowed to make queries (`<network>/<prefix> ...`) |
 | `ONEAPP_VNF_DNS_TCP_DISABLED`     | `NO`     | Enable/Disable service over TCP (`YES/NO`)                                       |
 | `ONEAPP_VNF_DNS_UDP_DISABLED`     | `NO`     | Enable/Disable service over UDP (`YES/NO`)                                       |
+| `ONEAPP_VNF_DNS_CLUSTER_DOMAIN`   | `vr`     | Expose `ipX.ethY.vr`, `vipX.ethY.vr` and `epX.ethY.vr` DNS *local-zone* names    |
