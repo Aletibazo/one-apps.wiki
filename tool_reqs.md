@@ -31,7 +31,7 @@ It is recommended to install the latest version of Packer from [Hashicorp offici
 
 The following ansible tasks can be included in your playbooks to automate the installation of the one-apps repo dependencies:
 
-```ansible
+```yaml
 - name: Install OS packages
   ansible.builtin.package:
     name: "{{ _packages[ansible_os_family] }}"
