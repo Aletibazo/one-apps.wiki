@@ -19,6 +19,9 @@ Upon instantiation OpenNebula (in addition to VM template contents) injects addi
 > [!NOTE]
 > Since OpenNebula 6.8.2+ there is a related feature "floating only", i.e. `FLOATING_ONLY = "YES"` attached to a NIC section (`NIC = [ ..., FLOATING_ONLY = "YES", ... ]`). When enabled, VR gets the VIP, but no other IP addresses are taken from the AR (this is ideal for **public** VNETs).
 
+> [!IMPORTANT]
+> When the `ONEAPP_VNF_KEEPALIVED_VRID` parameter is undefined, then VR tries to detect if `SERVICE_ID` is defined (or queries OneGate for that id). If it's possible to obtain the `SERVICE_ID`, then VR assumes it's running inside an OneFlow service and computes `ONEAPP_VNF_KEEPALIVED_VRID = SERVICE_ID % 255 + 1`. That way it should be relatively safe to leave `ONEAPP_VNF_KEEPALIVED_VRID` unconfigured.
+
 ## Context Attributes
 
 ### Module Configuration Attributes
