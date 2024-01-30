@@ -1,6 +1,6 @@
 [//]: # ( vim: set wrap : )
 
-## DHCP4
+# DHCP4
 
 This feature implements [OpenNebula-compatible](https://github.com/OpenNebula/addon-kea-hook-onelease4) DHCP server.
 
@@ -39,3 +39,21 @@ CONTEXT = [
 | `ONEAPP_VNF_DHCP4_ETHx_GATEWAY`     | none     | Custom interface pool gateway (`<IP> ...`)                        |
 | `ONEAPP_VNF_DHCP4_ETHx_MTU`         | none     | Custom interface pool MTU option (`integer`)                      |
 
+## IP / VIP / EP interpolation for ETHx\_GW / ETHx\_DNS
+
+Similarly to [IP / VIP / EP Placeholders](vr_balancing#ip--vip--ep-placeholders) same logic is reused by the DHCP4 feature. You can use the same placeholders for defining GW / DNS values, for example:
+
+```dosini
+CONTEXT = [
+    ...
+    ONEAPP_VNF_DHCP4_ENABLED    = "YES",
+    ONEAPP_VNF_DHCP4_INTERFACES = "eth1",
+
+    ONEAPP_VNF_DHCP4_GATEWAY = "<ETH1_EP0>", # the "global" default
+    ONEAPP_VNF_DHCP4_DNS     = "1.1.1.1",    # the "global" default
+
+    ONEAPP_VNF_DHCP4_ETH1_GATEWAY = "<ETH1_VIP0>",
+    ONEAPP_VNF_DHCP4_ETH1_DNS     = "<ETH1_VIP0>",
+    ...
+]
+```
