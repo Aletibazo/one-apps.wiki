@@ -42,6 +42,7 @@ The OpenNebula Apps project offers a comprehensive suite of tools to construct s
   * [Overview](vr_intro)
   * [Quick Start](vr_quick)
   * [OpenRC Services](vr_services)
+  * [Load Balancing](vr_balancing)
   * Virtual Router Modules
     * [Keepalived: Failover](vr_keepalive)
     * [Router4](vr_router4)

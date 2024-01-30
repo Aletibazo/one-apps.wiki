@@ -2,7 +2,6 @@
 
 # HAProxy Load Balancer
 
-
 To define a **static** LB:
 
 ```dosini
@@ -14,8 +13,8 @@ CONTEXT = [
   ONEAPP_VNF_HAPROXY_LB0_IP   = "<ETH0_VIP0>", # Interpolate the first VIP (assuming `ETH0_VROUTER_IP` has been defined).
   ONEAPP_VNF_HAPROXY_LB0_PORT = "80",
 
-  ONEGATE_VNF_HAPROXY_LB0_SERVER0_HOST = "172.20.0.104",
-  ONEGATE_VNF_HAPROXY_LB0_SERVER0_PORT = "8080",
+  ONEAPP_VNF_HAPROXY_LB0_SERVER0_HOST = "172.20.0.104",
+  ONEAPP_VNF_HAPROXY_LB0_SERVER0_PORT = "8080",
   ...
 ]
 ```

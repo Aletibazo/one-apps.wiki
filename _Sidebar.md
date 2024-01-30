@@ -7,13 +7,13 @@
   * [Release notes](linux_release)
   * [Installation](linux_installation)
   * [Features and usage](linux_feature)
-  * [Context attributes reference](linux_ref) 
+  * [Context attributes reference](linux_ref)
   * [Developer information](linux_dev)
 * Windows Contextualization Packages
   * [Release notes](win_release)
   * [Installation](win_installation)
   * [Features and usage](win_feature)
-  * [Context attributes reference](win_ref) 
+  * [Context attributes reference](win_ref)
   * [Developer information](win_dev)
 * OneKE (OpenNebula Kubernetes Edition)
   * [Release Notes](oneke_release)
@@ -31,6 +31,7 @@
   * [Overview](vr_intro)
   * [Quick Start](vr_quick)
   * [OpenRC Services](vr_services)
+  * [Load Balancing](vr_balancing)
   * Virtual Router Modules
     * [Keepalived: Failover](vr_keepalive)
     * [Router4](vr_router4)
