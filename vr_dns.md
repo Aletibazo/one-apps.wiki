@@ -51,5 +51,42 @@ CONTEXT = [
 | `ONEAPP_VNF_DNS_UDP_DISABLED`     | `NO`     | Enable/Disable service over UDP (`YES/NO`)                                       |
 | `ONEAPP_VNF_DNS_CLUSTER_DOMAIN`   | `vr`     | Expose `ipX.ethY.vr`, `vipX.ethY.vr` and `epX.ethY.vr` DNS **local-zone** names  |
 
-> [!NOTE]
-> The `epX.ethY.vr` **local-zone** names are constructed from the other two `ipX.ethY.vr` and `vipX.ethY.vr`, where VIP ones always take precedence. For example, when `ip0.eth0.vr` = `1.2.3.4` and `vip0.eth0.vr` = `1.2.3.254` then `ep0.eth0.vr` (endpoint0) is **always** set to `1.2.3.254`. 
+## IP / VIP / EP Local-Zone Domain Names
+
+Similarly to [IP / VIP / EP Placeholders](vr_balancing#ip--vip--ep-placeholders) same logic is reused by the DNS feature. When `ONEAPP_VNF_DNS_CLUSTER_DOMAIN` context variable is non-empty, then the recursor (unbound) exposes `ipX.ethY.<ONEAPP_VNF_DNS_CLUSTER_DOMAIN>`, `vipX.ethY.<ONEAPP_VNF_DNS_CLUSTER_DOMAIN>`, `epX.ethY.<ONEAPP_VNF_DNS_CLUSTER_DOMAIN>` domain names, so they can be accessed from VNETs attached to the VR.
+
+The primary use case for these domain names would be to always have identical endpoints regardless of the underlying VNETs / subnets / IP addresses. So for example an internal VM could access a service behind TCP LB via `https://ep0.eth0.vr`. This especially makes a lot of sense for OneFlow services which can be instantiated multiple times requiring minimal configuration.
+
+<table>
+  <tr><th colspan="2">CONTEXT VARIABLES</th>
+      <th colspan="3">LOCAL-ZONE DOMAINS</th></tr>
+
+  <tr><th>ETH0_IP</th>
+      <th>ONEAPP_VROUTER_ETH0_VIP0</th>      <th>ip0.eth0.vr</th>
+      <th>vip0.eth0.vr</th>
+      <th>ep0.eth0.vr</th></tr>
+
+  <tr><td><code>10.11.12.13/24</code></td>
+      <td><code>10.11.12.254/24</code></td>
+      <td><code>10.11.12.13</code></td>
+      <td><code>10.11.12.254</code></td>
+      <td><code>10.11.12.254</code></td></tr>
+
+  <tr><td><code>10.11.12.13/24</code></td>
+      <td>undefined</td>
+      <td><code>10.11.12.13</code></td>
+      <td>undefined</td>
+      <td><code>10.11.12.13</code></td></tr>
+
+  <tr><td>undefined</td>
+      <td><code>10.11.12.254/24</code></td>
+      <td>undefined</td>
+      <td><code>10.11.12.254</code></td>
+      <td><code>10.11.12.254</code></td></tr>
+
+  <tr><td>undefined</td>
+      <td>undefined</td>
+      <td>undefined</td>
+      <td>undefined</td>
+      <td>undefined</td></tr>
+</table>
