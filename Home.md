@@ -34,7 +34,7 @@ The OpenNebula Apps project offers a comprehensive suite of tools to construct s
     * [Persistent Storage](oneke_longhorn)
     * [Ingress Controller](oneke_traefik)
     * [Load Balancing](oneke_lb)
-  * [Deploying a OneKE cluster](oneke_deploy)
+  * [Deploying OneKE](oneke_deploy)
   * [Operating OneKE](oneke_ops)
   * [Troubleshooting](oneke_troubleshoot)
 * Virtual Router

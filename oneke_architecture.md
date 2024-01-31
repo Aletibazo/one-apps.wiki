@@ -1,10 +1,12 @@
+[//]: # ( vim: set wrap : )
+
 # Architecture
 
 OneKE is available as a Virtual Appliance from the [OpenNebula Public MarketPlace](https://marketplace.opennebula.io/appliance).
 
 Let's take a closer look at the **OneKE 1.27** MarketPlace app:
 
-```
+```shell
 $ onemarketapp list -f NAME~'OneKE 1.27' -l NAME --no-header
 OneKE 1.27 Storage
 OneKE 1.27 OS disk
@@ -21,7 +23,7 @@ A specific version of OneKE consists of:
 - Disk images `OneKE 1.27 OS disk`, `OneKE 1.27 Storage disk` (all Kubernetes nodes are cloned from the `OneKE 1.27 OS disk` image).
 
 > [!NOTE]
-> Different versions of OneKE follow the same structure but with different version numbers, e.g. ``Service OneKe 1.24``
+> Different versions of OneKE follow the same structure but with different version numbers, e.g. `Service OneKe 1.24`
 
 > [!NOTE]
 > A service template links to VM templates which link to disk images, in such a way that everything is recursively downloaded when importing the Virtual Appliance in the OpenNebula Cloud.
@@ -44,7 +46,7 @@ OneKE Service comprises four different **Roles**:
 
 To check the roles defined in the service template, use the following command:
 
-```
+```shell
 $ oneflow-template show -j 'Service OneKE 1.27' | jq -r '.DOCUMENT.TEMPLATE.BODY.roles[].name'
 vnf
 master
@@ -117,10 +119,10 @@ Consider the following network settings:
 
 Avoid including VIP addresses within VNET ranges to prevent possible conflicts. For example:
 
-| VIP                      | IPv4        |
-|--------------------------|-------------|
-| ONEAPP_VROUTER_ETH0_VIP0 | 10.2.11.86  |
-| ONEAPP_VROUTER_ETH1_VIP0 | 172.20.0.86 |
+| VIP                        | IPv4        |
+|----------------------------|-------------|
+| `ONEAPP_VROUTER_ETH0_VIP0` | 10.2.11.86  |
+| `ONEAPP_VROUTER_ETH1_VIP0` | 172.20.0.86 |
 
 ```mermaid
 graph LR;
@@ -139,7 +141,7 @@ graph LR;
 
 On a leader VNF node IP/NAT configuration will look like these listings:
 
-```
+```shell
 localhost:~# ip address list
 1: lo: <LOOPBACK,UP,LOWER_UP> mtu 65536 qdisc noqueue state UNKNOWN qlen 1000
     link/loopback 00:00:00:00:00:00 brd 00:00:00:00:00:00
@@ -165,7 +167,7 @@ localhost:~# ip address list
         valid_lft forever preferred_lft forever
 ```
 
-```
+```shell
 localhost:~# iptables -t nat -vnL POSTROUTING
 Chain POSTROUTING (policy ACCEPT 20778 packets, 1247K bytes)
  pkts bytes target     prot opt in     out     source               destination
@@ -174,7 +176,7 @@ Chain POSTROUTING (policy ACCEPT 20778 packets, 1247K bytes)
 
 On Kubernetes nodes the Routing/DNS configuration will look like these listings:
 
-```
+```shell
 root@oneke-ip-172-20-0-101:~# ip route list
 default via 172.20.0.86 dev eth0
 10.42.0.0/24 via 10.42.0.166 dev cilium_host src 10.42.0.166
@@ -183,7 +185,7 @@ default via 172.20.0.86 dev eth0
 172.20.0.0/24 dev eth0 proto kernel scope link src 172.20.0.101
 ```
 
-```
+```shell
 root@oneke-ip-172-20-0-101:~# cat /etc/resolv.conf
 nameserver 1.1.1.1
 ```

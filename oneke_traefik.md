@@ -1,3 +1,5 @@
+[//]: # ( vim: set wrap : )
+
 # Ingress Controller (Traefik)
 
 Traefik is deployed during the cluster creation from an official Helm chart with the following manifest:
@@ -36,9 +38,9 @@ spec:
         nodePort: 32443
 ```
 
-- A dedicated namespace ``traefik-system`` is provided.
+- A dedicated namespace `traefik-system` is provided.
 - An [anti-affinity](https://kubernetes.io/docs/concepts/scheduling-eviction/assign-pod-node/#affinity-and-anti-affinity) rule is applied to Traefik pods to minmize potential downtime during failures and upgrades.
-- Traefik is exposed on a ``NodePort`` type of the [Kubernetes Service](https://kubernetes.io/docs/concepts/services-networking/service). By default HAProxy instance (running on the leader VNF node) connects to all worker nodes to ports ``32080`` and ``32443``, then forwards all traffic coming to HAProxy to ports ``80`` and ``443``, to the Traefik instance (running inside Kubernetes).
+- Traefik is exposed on a `NodePort` type of the [Kubernetes Service](https://kubernetes.io/docs/concepts/services-networking/service). By default HAProxy instance (running on the leader VNF node) connects to all worker nodes to ports `32080` and `32443`, then forwards all traffic coming to HAProxy to ports `80` and `443`, to the Traefik instance (running inside Kubernetes).
 
 ```mermaid
 graph LR;
@@ -57,4 +59,4 @@ graph LR;
 
 > [!IMPORTANT]
 > To deploy Traefik:
-> - Set ``ONEAPP_K8S_TRAEFIK_ENABLED`` to "YES".
+> - Set `ONEAPP_K8S_TRAEFIK_ENABLED` to "YES".
