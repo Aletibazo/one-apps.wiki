@@ -14,13 +14,13 @@ The OpenNebula Apps project offers a comprehensive suite of tools to construct s
   * [Using the build tools](tool_use)
   * [Developer information](tool_dev)
 * Linux Contextualization Packages
-  * [Release notes](linux_release)
+  * [Release Notes](linux_release)
   * [Installation](linux_installation)
   * [Features and usage](linux_feature)
   * [Context attributes reference](linux_ref)
   * [Developer information](linux_dev)
 * Windows Contextualization Packages
-  * [Release notes](win_release)
+  * [Release Notes](win_release)
   * [Installation](win_installation)
   * [Features and usage](win_feature)
   * [Context attributes reference](win_ref)
@@ -38,7 +38,7 @@ The OpenNebula Apps project offers a comprehensive suite of tools to construct s
   * [Operating OneKE](oneke_ops)
   * [Troubleshooting](oneke_troubleshoot)
 * Virtual Router
-  * [Release notes](vr_release)
+  * [Release Notes](vr_release)
   * [Overview](vr_intro)
   * [Quick Start](vr_quick)
   * [OpenRC Services](vr_services)
@@ -54,6 +54,6 @@ The OpenNebula Apps project offers a comprehensive suite of tools to construct s
     * [DHCP4](vr_dhcp4)
   * [Glossary](vr_glossary)
 * WordPress
-  * [Release notes](wp_release)
+  * [Release Notes](wp_release)
   * [Overview](wp_intro)
   * [Features and usage](wp_feature)
