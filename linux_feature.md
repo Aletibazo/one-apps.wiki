@@ -147,6 +147,7 @@ OpenNebula offers [a centralized service](https://docs.opennebula.io/stable/mana
 - `ONEGATE_ENDPOINT`: The URL where the onegate server is running. OpenNebula will automatically add this variable if `TOKEN=YES` is set. Defaults to `http://169.254.16.9:5030`. The value is loaded from [/etc/one/oned.conf](https://github.com/OpenNebula/one/blob/release-6.8.0/share/etc/oned.conf#L799).
 - `REPORT_READY`: When set to `YES` the onegate client will report the VM to be `READY` to the onegate client. This is useful for the [oneflow service](https://docs.opennebula.io/6.8/management_and_operations/multivm_service_management/appflow_use_cli.html#oneflow-services-management) to determine when a VM is RUNNING as the VM might be RUNNING from the perspective of the hypervisor, but still booting and or configuring important services, like the `one-context` daemon.
 - `READY_SCRIPT`: When the variable is defined, the `REPORT_READY` functionality will only be used after the contents of the variable are succesfully executed. It is useful to customize your appliance readiness. For example `READY_SCRIPT="nc -vz localhost 8000"` will only return 0 if the port 8000 is up.
+- `READY_SCRIPT_PATH`: Similar to `READY_SCRIPT` but the script exists in the Guest filesystem and its path is what needs to be defined on the `CONTEXT` section. For example `READY_SCRIPT_PATH=/usr/bin/echo`.
 - `RETRY_COUNT`: Amount of attempts to try `REPORT_READY`. Defaults to 3.
 - `RETRY_INTERVAL`: How long to to wait between each attempt. Defaults to 1 second.
 
