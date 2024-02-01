@@ -82,7 +82,7 @@ Each feature of the VR goes through three lifecycle steps:
 |-------------|-------------|----------------------------------------|------------------------------------------------------|
 | `install`   | `once`      | `/var/log/one-appliance/install.log`   | Install required software and render OpenRC scripts. |
 | `configure` | `recurring` | `/var/log/one-appliance/configure.log` | Render **static** configuration files.               |
-| `bootstrap` | `recurring` | `/var/log/one-appliance/bootstrap.log` | Apply final configuration (unused for the VR).       |
+| `bootstrap` | `recurring` | `/var/log/one-appliance/bootstrap.log` | No operation for VR.                                 |
 
 > [!NOTE]
 > The `install` stage is executed during image build, only **once**.
