@@ -20,9 +20,9 @@ Available distros:
     centos7 centos8stream debian10 debian11 debian12 devuan3 devuan4
     fedora37 fedora38 freebsd12 freebsd13 ol8 ol9 opensuse15 rocky8
     rocky9 ubuntu2004 ubuntu2004min ubuntu2204 ubuntu2204min
-
+    
 Available services:
-    service_vnf service_wordpress service_OneKE
+    service_Wordpress service_VRouter service_OneKE service_OneKEa
 ```
 
 The products of the building process are stored in the following folders:
