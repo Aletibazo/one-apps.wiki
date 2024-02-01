@@ -48,7 +48,7 @@ NIC = [ NETWORK = private, FLOATING_IP = "YES" ]
 ```
 
 > [!NOTE]
-> Since OpenNebula 6.8.2+ there is a related feature "floating only", i.e. `FLOATING_ONLY = "YES"` attached to a NIC section (`NIC = [ ..., FLOATING_ONLY = "YES", ... ]`). When enabled, VR gets the VIP, but no other IP addresses are taken from the AR (this is ideal for **public** VNETs).
+> Since OpenNebula 6.8.2+ there is a related feature *"floating only"*, i.e. `FLOATING_ONLY = "YES"` attached to a NIC section (`NIC = [ ..., FLOATING_ONLY = "YES", ... ]`). When enabled, VR gets the VIP, but no other IP addresses are taken from the AR (this is ideal for **public** VNETs). **Note** that in this case, the interface with *"floating_only"* will not run VRRP.
 
 When the Virtual Router instances are created, OpenNebula will automatically set the following context attributes for each NIC
 
