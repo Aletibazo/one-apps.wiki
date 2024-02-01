@@ -10,17 +10,17 @@ For example, Figure 1 shows a LAN topology in which VRRP is configured. In this 
  Public Network
 ────────┬──────────┬──────────┬───────────────────
         │          │          │
- ┌──────┼──────────┼──────────┼─────┐ OpenNebula Virtual Router
+ ┌─ ─ ─ ┼ ─ ─ ─ ─ ─┼ ─ ─ ─ ─ ─┼ ─ ─ ┐ OpenNebula Virtual Router
  │      │          │          │     │ VRRP group
  │ ┌────┴───┐ ┌────┴───┐ ┌────┴───┐ │
  │ │        │ │        │ │        │ │ FLOATING_IP
  │ │  VR-1  │ │  VR-2  │ │  VR-3  │ │ 10.0.0.1
  │ │        │ │        │ │        │ │
  │ └──eth1──┘ └──eth1──┘ └──eth1──┘ │
- │     ┼           ┼          ┼     │
+ │     │           │          │     │
  │  10.0.0.2    10.0.0.3   10.0.0.4 │
  │     │           │          │     │
- └─────┼───────────┼──────────┼─────┘
+ └─ ─ ─│─ ─ ─ ─ ─ ─│─ ─ ─ ─ ─ ┼─ ─ ─┘
        │           │          │
 ───────┴───────────┼──────────┼──────────┬───────
 Private Network    │          │          │
