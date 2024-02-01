@@ -2,7 +2,7 @@
 
 # Keepalived: Virtual Router Failover
 
-Keepalived provides failover capabilities for Virtual Router instances. Keepalived runs the VRRP protocol to allow transparent failover of the Gateway IP of a network. In OpenNebula, Virtual Routers `with multiple instances` act as a redundant gateway for the network.
+Keepalived provides failover capabilities for Virtual Router instances. Keepalived runs the VRRP protocol to allow transparent failover of the Gateway IP of a network. In OpenNebula, Virtual Routers **with multiple instances** act as a redundant gateway for the network.
 
 For example, Figure 1 shows a LAN topology in which VRRP is configured. In this example, there is one OpenNebula Virtual Router with three instances VR-1 (10.0.0.2), VR-2 (10.0.0.3) and VR-3 (10.0.0.4). Every VM can now be configured to use the `FLOATING_IP` of the VR as their default GW.
 
