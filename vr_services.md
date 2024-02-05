@@ -45,10 +45,10 @@ Dynamic Runlevel: manual
 To start/stop/restart a service:
 
 ```shell
-$ rc-service one-feature stop
-$ rc-service one-feature start
-$ rc-service one-feature restart
+$ rc-service <openrc-service> <start | stop | restart>
 ```
+
+The list of OpenRC services implementing each of the virtual router features are describes in the table below:
 
 | OpenRC Service | Type      | Runlevel  | Config Path (INPUT)        | Config Path (OUTPUT)              | Log Path                                  |
 |----------------|-----------|-----------|----------------------------|-----------------------------------|-------------------------------------------|
