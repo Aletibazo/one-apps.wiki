@@ -4,36 +4,39 @@
 
 This feature implements a DNS recursor, the main use case of it would be to provide DNS to VMs running inside an isolated (no Internet access), **private** VNET.
 
-For example to enable the recursor on a `172.20.0.0/24` VNET:
+## Virtual Router Configuration
+
+The following attributes control the basic DNS configuration:
+
+* ``ONEAPP_VNF_DNS_ENABLED`` to enable the DNS server
+* ``ONEAPP_VNF_DNS_INTERFACES`` list of interface names to listen for DNS requests.
+
+For example to enable the recursor on a private network connected to the `eth1` NIC:
 
 ```dosini
 CONTEXT = [
   ...
-  ONEAPP_VROUTER_ETH1_VIP0 = "172.20.0.123",
-  ...
   ONEAPP_VNF_DNS_ENABLED         = "YES",
   ONEAPP_VNF_DNS_INTERFACES      = "eth1",
-  ONEAPP_VNF_DNS_MAX_CACHE_TTL   = "",
-  ONEAPP_VNF_DNS_USE_ROOTSERVERS = "YES",
   ...
 ]
 ```
 
-The `172.20.0.0/24` VNET **should** have `DNS` parameter set to `172.20.0.123` (VIP).
+You should use the Virtual Router IP (or `FLOATING_IP`) as the Virtual Network DNS. So for example if your Virtual Router includes:
+
+```dosini
+CONTEXT = [
+  ...
+  ONEAPP_VROUTER_ETH1_VIP0 = "172.20.0.123"``
+  ...
+]
+```
+
+The *private* Virtual Network **should** have `DNS` parameter set to `172.20.0.123` (VIP).
 
 ```shell
 $ onevnet show private -j | jq -r .VNET.TEMPLATE.DNS
 172.20.0.123
-```
-
-The backend VM **should** inherit the DNS setting:
-
-```dosini
-CONTEXT = [
-  ...
-  ETH0_DNS = "172.20.0.123",
-  ...
-]
 ```
 
 ## Context Configuration Attributes
