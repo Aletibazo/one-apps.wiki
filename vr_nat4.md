@@ -2,7 +2,7 @@
 
 # NAT4
 
-You can enable this feature to provide the VMs behind the Virtual Router with Internet access. This feature enables MASQUERADE in the POSTROUTING iptables chain.
+Use this mode when the VMs behind the Virtual Router have private IP addresses, and your goal is to enable their internet access through the Virtual Router. This feature enables MASQUERADE in the POSTROUTING iptables chain.
 
 The following figure depicts the basic LAN topology assumed by the module:
 
