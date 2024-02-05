@@ -213,3 +213,53 @@ When running both types of LBs (static and dynamic) in modes 1. and 2. the conte
 Under the hood the source of updates is different, it both cases OneGate is used, but in the mode 1. all VNETs attached to the VR are scanned (recursively), in the mode 2. OneFlow provides API responses.
 
 In that sense mode 1. is superior to mode 2., because a "proper" VR can reverse-proxy to **any** VMs in its attached VNETs (also to VMs running in OneFlow instances), at the same time mode 2. allows for backends from within its OneFlow instance only.
+
+## Context Configuration Attributes
+
+### Keepalived LVS
+
+| Parameter                               | Default        | Description                                                          |
+|:----------------------------------------|:---------------|:---------------------------------------------------------------------|
+| `ONEAPP_VNF_LB_ENABLED`                 | `NO`           | Enable/Disable LB feature (`YES/NO`)                                 |
+| `ONEAPP_VNF_LB_ONEGATE_ENABLED`         | `NO`           | Enable/Disable dynamic real servers via OneGate (`YES/NO`)           |
+| `ONEAPP_VNF_LB_INTERFACES`              | all NICs       | List of NICs to listen on (`<[!]ethX> ...`)                          |
+| `ONEAPP_VNF_LB_REFRESH_RATE`            | `30`           | Refresh rate between updates of the pool of real servers (`seconds`) |
+| `ONEAPP_VNF_LB_FWMARK_OFFSET`           | `10000`        | Default starting firewall mark for LVS/IPVS                          |
+|                                         |                |                                                                      |
+| `ONEAPP_VNF_LB[0-9]_IP`                 | none           | **Mandatory**: Load balanced IP address                              |
+| `ONEAPP_VNF_LB[0-9]_PORT`               | none           | **Mandatory**: IP port to specify connection                         |
+| `ONEAPP_VNF_LB[0-9]_PROTOCOL`           | `UDP`          | IP protocol to specify connection (`TCP or UDP`)                     |
+| `ONEAPP_VNF_LB[0-9]_METHOD`             | `NAT`          | LVS/IPVS method (`NAT or DR`)                                        |
+| `ONEAPP_VNF_LB[0-9]_SCHEDULER`          | `wlc`          | LVS/IPVS scheduler                                                   |
+| `ONEAPP_VNF_LB[0-9]_SERVER[0-9]_HOST`   | none           | Real server address (`IP or hostname`)                               |
+| `ONEAPP_VNF_LB[0-9]_SERVER[0-9]_PORT`   | none           | Real server port                                                     |
+| `ONEAPP_VNF_LB[0-9]_SERVER[0-9]_WEIGHT` | `1`            | Real server weight                                                   |
+| `ONEAPP_VNF_LB[0-9]_SERVER[0-9]_ULIMIT` | `0` (disabled) | Real server upper limit on connections                               |
+| `ONEAPP_VNF_LB[0-9]_SERVER[0-9]_LLIMIT` | `0` (disabled) | Real server lower limit on connections                               |
+|                                         |                |                                                                      |
+| `ONEGATE_LB[0-9]_IP`                    | none           | **Mandatory**: The load balanced IP address                          |
+| `ONEGATE_LB[0-9]_PORT`                  | none           | **Mandatory**: The load balanced IP port                             |
+| `ONEGATE_LB[0-9]_SERVER_HOST`           | none           | Real server address (`IP or hostname`)                               |
+| `ONEGATE_LB[0-9]_SERVER_PORT`           | none           | Real server port                                                     |
+| `ONEGATE_LB[0-9]_SERVER_WEIGHT`         | `1`            | Real server weight                                                   |
+| `ONEGATE_LB[0-9]_SERVER_ULIMIT`         | `0` (disabled) | Real server upper limit on connections                               |
+| `ONEGATE_LB[0-9]_SERVER_LLIMIT`         | `0` (disabled) | Real server lower limit on connections         
+
+### HAProxy
+
+| Parameter                                     | Default  | Description                                                      |
+|:----------------------------------------------|:---------|:-----------------------------------------------------------------|
+| `ONEAPP_VNF_HAPROXY_ENABLED`                  | `NO`     | Enable/Disable HAProxy feature (`YES/NO`)                        |
+| `ONEAPP_VNF_HAPROXY_ONEGATE_ENABLED`          | `NO`     | Enable/Disable dynamic backends via OneGate (`YES/NO`)           |
+| `ONEAPP_VNF_HAPROXY_INTERFACES`               | all NICs | List of NICs to listen on (`<[!]ethX> ...`)                      |
+| `ONEAPP_VNF_HAPROXY_REFRESH_RATE`             | `30`     | Refresh rate between updates of the pool of backends (`seconds`) |
+|                                               |          |                                                                  |
+| `ONEAPP_VNF_HAPROXY_LB[0-9]_IP`               | none     | **Mandatory**: Load balanced IP address                          |
+| `ONEAPP_VNF_HAPROXY_LB[0-9]_PORT`             | none     | **Mandatory**: IP port to specify connection                     |
+| `ONEAPP_VNF_HAPROXY_LB[0-9]_SERVER[0-9]_HOST` | none     | Backend address (`IP or hostname`)                               |
+| `ONEAPP_VNF_HAPROXY_LB[0-9]_SERVER[0-9]_PORT` | none     | Backend port                                                     |
+|                                               |          |                                                                  |
+| `ONEGATE_HAPROXY_LB[0-9]_IP`                  | none     | **Mandatory**: The load balanced IP address                      |
+| `ONEGATE_HAPROXY_LB[0-9]_PORT`                | none     | **Mandatory**: The load balanced IP port                         |
+| `ONEGATE_HAPROXY_LB[0-9]_SERVER_HOST`         | none     | Backend address (`IP or hostname`)                               |
+| `ONEGATE_HAPROXY_LB[0-9]_SERVER_PORT`         | none     | Backend port                                                     |
