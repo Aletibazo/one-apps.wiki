@@ -5,7 +5,7 @@
 > [!IMPORTANT]
 > You need to configure OpenNebula Gate (onegate) to use SDNAT4 functionality.
 
-This feature enables source NAT, as in the [NAT4 module](vr_nat4), and maps (1:1) a **public** IP addresses to a **private** IP addresses. All the incoming traffic addressed to the public IP is forwarded to the private IP by defining both SNAT and DNAT rules in `iptables`.
+Choose this mode when, in addition to internet access, you want to redirect all incoming traffic (targeting specific IP addresses) to a VM located behind the Virtual Router. This functionality is similar to the DMZ feature found in home routers. This feature enables source NAT, as in the [NAT4 module](vr_nat4), and maps (1:1) a **public** IP addresses to a **private** IP addresses. All the incoming traffic addressed to the public IP is forwarded to the private IP by defining both SNAT and DNAT rules in `iptables`.
 
 The following figure depicts the basic LAN topology assumed by the module:
 
