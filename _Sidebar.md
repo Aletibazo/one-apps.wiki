@@ -32,7 +32,6 @@
   * [Quick Start](vr_quick)
   * [OpenRC Services](vr_services)
   * Virtual Router Modules
-    * [Keepalived: Failover](vr_keepalive)
     * [Router4](vr_router4)
     * [IPv4 Address Translation (NAT)](vr_nat)
       * [NAT4](vr_nat4)
@@ -42,6 +41,7 @@
       * [Keepalived LVS](vr_lvs)
     * [DNS](vr_dns)
     * [DHCP4](vr_dhcp4)
+    * [Keepalived: Failover](vr_keepalive)
   * [Glossary](vr_glossary)
 * WordPress
   * [Release Notes](wp_release)
