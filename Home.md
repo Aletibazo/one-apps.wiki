@@ -44,9 +44,8 @@ The OpenNebula Apps project offers a comprehensive suite of tools to construct s
   * [OpenRC Services](vr_services)
   * Virtual Router Modules
     * [Router4](vr_router4)
-    * [IPv4 Address Translation (NAT)](vr_nat)
-      * [NAT4](vr_nat4)
-      * [SDNAT4](vr_sdnat4)
+    * [NAT4](vr_nat4)
+    * [SDNAT4](vr_sdnat4)
     * [Load Balancing](vr_balancing)
     * [DNS](vr_dns)
     * [DHCP4](vr_dhcp4)
