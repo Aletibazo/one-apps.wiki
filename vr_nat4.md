@@ -4,28 +4,23 @@
 
 You can enable this feature to provide the VMs behind the Virtual Router with Internet access. This feature enables MASQUERADE in the POSTROUTING iptables chain.
 
-Figure 1, depicts the typical LAN topology:
+The following figure depicts the basic LAN topology assumed by the module:
 
 ```
-             Public Network
+            public Network
       ┌───────────────────────
-      │
-   ┌──┴─┐
+   ┌──┴─┐ (*) NAT
 ┌──┤eth0├──┐
 │  └────┘  │
 │  Virtual │
-│          │
 │  Router  │
 │  ┌────┐  │
 └──┤eth1├──┘
    └─┬──┘
      │   private network (e.g. 192.168.0.0/24)
      └────┬───────────┬────────────┬──────────
-          │           │            │
        ┌──┴──┐     ┌──┴──┐      ┌──┴──┐
-       │     │     │     │      │     │
        │ VM1 │     │ VM1 │      │ VM1 │
-       │     │     │     │      │     │
        └─────┘     └─────┘      └─────┘
 ```
 
