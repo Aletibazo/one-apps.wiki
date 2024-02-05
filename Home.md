@@ -48,8 +48,6 @@ The OpenNebula Apps project offers a comprehensive suite of tools to construct s
       * [NAT4](vr_nat4)
       * [SDNAT4](vr_sdnat4)
     * [Load Balancing](vr_balancing)
-      * [HAProxy](vr_haproxy)
-      * [Keepalived LVS](vr_lvs)
     * [DNS](vr_dns)
     * [DHCP4](vr_dhcp4)
     * [Keepalived: Failover](vr_keepalive)
