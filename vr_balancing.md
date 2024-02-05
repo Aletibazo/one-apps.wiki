@@ -59,7 +59,7 @@ Values of `ETHx_IPy` and `ETHx_VIPy` are always merged together to produce `ETHx
 To configure keepalived LVS you need to define:
 
 * The front-end IP and port to expose the service ``ONEAPP_VNF_LBx_IP``,  ``ONEAPP_VNF_LBx_PORT``
-* The IP and port of the backend severs ``ONEAPP_VNF_LBx_SERVERy_HOST``, ``ONEAPP_VNF_LBx_SERVERy_PORT``
+* The IP and port of the backend severs ``ONEAPP_VNF_LBx_SERVERy_HOST``, ``ONEAPP_VNF_LBx_SERVERy_PORT`` **set at deployment time**
 * The protocol and mode where keepalive will use to load balance the services (e.g. ``ONEAPP_VNF_LBx_PROTOCOL``)
 
 > [!NOTE]
