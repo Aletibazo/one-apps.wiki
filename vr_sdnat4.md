@@ -2,18 +2,52 @@
 
 # SDNAT4
 
-This feature maps (1:1) **public** IP addresses to **private** IP addresses, defining both SNAT and DNAT rules in `iptables`.
+This feature enables source NAT, as in the [NAT4 module](vr_nat4), and maps (1:1) a **public** IP addresses to a **private** IP addresses. All the incoming traffic addressed to the public IP is forwarded to the private IP by defining both SNAT and DNAT rules in `iptables`.
 
-For example, when three NICs (`eth0`, `eth1`, `eth2`) are attached to a VR:
+The following figure depicts the basic LAN topology assumed by the module:
+
+```
+       public Network (10.2.11.0/24)
+      ┌─────────────────────────────────
+   ┌──┴─┐
+┌──┤eth0├──┐   eth0 IPs (10.2.11.1, 10.2.11.201. 10.2.11.202)
+│  └────┘  │     10.2.11.201 --> 172.20.0.128
+│  Virtual │     10.2.11.202 --> 172.20.0.130
+│  Router  │
+│  ┌────┐  │
+└──┤eth1├──┘
+   └─┬──┘  private network (172.20.0.0/24)
+     └────┬──────────────┬────────────┬────────────
+    172.20.0.128   172.20.0.67   172.20.0.130
+       ┌──┴──┐        ┌──┴──┐      ┌──┴──┐
+       │ VM1 │        │ VM1 │      │ VM1 │
+       └─────┘        └─────┘      └─────┘
+```
+
+> [!IMPORTANT]
+> You need to assign one IP on the **public** network to each VM you want to forward the traffic to.
+
+## Virtual Router Configuration
+
+The following attributes control the basic configuration for NAT'ing:
+
+* ``ONEAPP_VNF_SDNAT4_ENABLED`` to activate the module
+* ``ONEAPP_VNF_SDNAT4_INTERFACES`` defines the public and private interfaces where the mapping occurs. Usually this identifies the *public* and *private* networks.
+
+For the example above simply add:
 
 ```dosini
 CONTEXT = [
   ...
   ONEAPP_VNF_SDNAT4_ENABLED    = "YES",
-  ONEAPP_VNF_SDNAT4_INTERFACES = "eth0 eth1", # same as "!eth2"
+  ONEAPP_VNF_SDNAT4_INTERFACES = "eth0 eth1",
   ...
 ]
 ```
+
+## Virtual Machine Configuration
+
+For those VMs that you want to forward the incoming traffic to, you need to add a network interface of type ``NIC_ALIAS``, and label it with 
 
 And a special `NIC_ALIAS` section is added to the backend VM's template:
 
