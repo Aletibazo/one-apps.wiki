@@ -2,15 +2,47 @@
 
 # NAT4
 
-This feature enables MASQUERADE in the POSTROUTING chain in `iptables`.
+You can enable this feature to provide the VMs behind the Virtual Router with Internet access. This feature enables MASQUERADE in the POSTROUTING iptables chain.
 
-For example, when three NICs (`eth0`, `eth1`, `eth2`) are attached to a VR:
+Figure 1, depicts the typical LAN topology:
+
+```
+             Public Network
+      ┌───────────────────────
+      │
+   ┌──┴─┐
+┌──┤eth0├──┐
+│  └────┘  │
+│  Virtual │
+│          │
+│  Router  │
+│  ┌────┐  │
+└──┤eth1├──┘
+   └─┬──┘
+     │   private network (e.g. 192.168.0.0/24)
+     └────┬───────────┬────────────┬──────────
+          │           │            │
+       ┌──┴──┐     ┌──┴──┐      ┌──┴──┐
+       │     │     │     │      │     │
+       │ VM1 │     │ VM1 │      │ VM1 │
+       │     │     │     │      │     │
+       └─────┘     └─────┘      └─────┘
+```
+
+## Virtual Router Configuration
+
+The following attributes control the basic configuration for NAT'ing:
+
+* ``ONEAPP_VNF_NAT4_ENABLED`` to activate the module
+* ``ONEAPP_VNF_NAT4_INTERFACES_OUT`` defines the public interface
+
+For example, for the example above simply add:
 
 ```dosini
 CONTEXT = [
   ...
   ONEAPP_VNF_NAT4_ENABLED        = "YES",
-  ONEAPP_VNF_NAT4_INTERFACES_OUT = "eth0", # same as "!eth1 !eth2"
+  ONEAPP_VNF_NAT4_INTERFACES_OUT = "eth0",
   ...
 ]
 ```
