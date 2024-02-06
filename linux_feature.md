@@ -32,9 +32,12 @@ CONTEXT = [
 ]
 ```
 
-. When OpenNebula finds this option it adds the IP information for each of the network interfaces configured plus extra information that resides in the Virtual Network template, like DNS, gateway and network mask.
+When OpenNebula finds this option it adds the IP information for each of the network interfaces configured plus extra information that resides in the Virtual Network template, like DNS, gateway and network mask.
 
-The context scripts provide flexibility in selecting the guest network management service, responsible for assigning IP addresses, configuring routes, and initializing interfaces within the guest OS. By setting the context variable `NETCFG_TYPE`, users can choose from various network configuration types. The default behavior, when `NETCFG_TYPE` is empty, involves autodetection to determine the most suitable configuration type for the platform.
+The context scripts provide flexibility in selecting the guest network management service, responsible for assigning IP addresses, configuring routes, and initializing interfaces within the guest OS. By setting the context variable `NETCFG_TYPE`, users can choose from various network configuration types. 
+
+> [!IMPORTANT]
+> The default behavior, when `NETCFG_TYPE` is empty, involves autodetection to determine the most suitable configuration type for the platform. Only set the configuration type if you have specific requirements for a given type.
 
 The available network configuration types include:
 
