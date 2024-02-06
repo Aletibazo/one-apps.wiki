@@ -22,4 +22,3 @@
 | `VNET` | `Virtual Network`                     |
 | `VR`   | `Virtual Router`                      |
 | `VRRP` | `Virtual Router Redundancy Protocol`  |
-

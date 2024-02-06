@@ -16,8 +16,8 @@ For example to enable the recursor on a private network connected to the `eth1` 
 ```dosini
 CONTEXT = [
   ...
-  ONEAPP_VNF_DNS_ENABLED         = "YES",
-  ONEAPP_VNF_DNS_INTERFACES      = "eth1",
+  ONEAPP_VNF_DNS_ENABLED    = "YES",
+  ONEAPP_VNF_DNS_INTERFACES = "eth1",
   ...
 ]
 ```
@@ -27,12 +27,12 @@ You should use the Virtual Router IP (or `FLOATING_IP`) as the Virtual Network D
 ```dosini
 CONTEXT = [
   ...
-  ONEAPP_VROUTER_ETH1_VIP0 = "172.20.0.123"``
+  ONEAPP_VROUTER_ETH1_VIP0 = "172.20.0.123",
   ...
 ]
 ```
 
-The *private* Virtual Network **should** have `DNS` parameter set to `172.20.0.123` (VIP).
+Then your *private* Virtual Network **should** have `DNS` parameter set to `172.20.0.123` (VIP).
 
 ```shell
 $ onevnet show private -j | jq -r .VNET.TEMPLATE.DNS
@@ -65,7 +65,8 @@ The primary use case for these domain names would be to always have identical en
       <th colspan="3">LOCAL-ZONE DOMAINS</th></tr>
 
   <tr><th>ETH0_IP</th>
-      <th>ONEAPP_VROUTER_ETH0_VIP0</th>      <th>ip0.eth0.vr</th>
+      <th>ONEAPP_VROUTER_ETH0_VIP0</th>
+      <th>ip0.eth0.vr</th>
       <th>vip0.eth0.vr</th>
       <th>ep0.eth0.vr</th></tr>
 

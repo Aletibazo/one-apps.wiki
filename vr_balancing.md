@@ -10,6 +10,7 @@ The virtual router provides to open source solutions for load balancing TCP serv
 2. HAProxy.
 
 In this guide we will assume the following configuration:
+
 ```
         public network
       ┌───────────────   Users
@@ -18,11 +19,11 @@ In this guide we will assume the following configuration:
 ┌──┤eth0├────────┐
 │  └────┘        │   LB service (http:80)
 │ Virtual Router │
-│                │   10.0.0.1:80 ┌────► 172.20.0.104:8080
+│                │   10.0.1.1:80 ┌────► 172.20.0.104:8080
 │ Load Balancer  │               │
 │  ┌────┐        │               └────► 172.20.0.105:8080
-└──┤eth1├────────┘               
-   └─┬──┘                        
+└──┤eth1├────────┘
+   └─┬──┘
      │   private network
      └────┬─────────────────┬───
      172.20.0.104      172.20.0.105
@@ -30,22 +31,23 @@ In this guide we will assume the following configuration:
        │ LB1 │           │ LB2 │
        └─────┘           └─────┘
 ```
+
 > [!NOTE]
 > The Load Balancing service can be provisioned in a failover setup activating the associated keepalived services, [see more details here](vr_keepalive)
 
 Additionally we will consider two LB deployment modes:
 * *Static*, when the number LB servers are fixed and known
-* *Dynamic*, when LB servers can be added/removed from the backend 
+* *Dynamic*, when LB servers can be added/removed from the backend
 
 ## IP Addresses Placeholders
 
 To configure the LB services you need to define the public (user-facing) IP. This IP is only known once the Virtual Router is deployed and the IP assignment is resolved. Usually, you can refer to the **public facing IP of the Virtual router as `ETH0_EP0`**
 
-For advanced scenarios, OpenNebula provides you with some convenient placeholders that are resolved automatically at runtime: 
+For advanced scenarios, OpenNebula provides you with some convenient placeholders that are resolved automatically at runtime:
 
 - `<ETHx_IPy>`  means *"interpolate (in-place) the y-th IP of the x-th NIC"*
 - `<ETHx_VIPy>` means *"interpolate (in-place) the y-th Virtual IP of the x-th NIC"*
-- `<ETHx_EPy>`  means *"interpolate (in-place) the y-th EndPoint of the x-th NIC"*. 
+- `<ETHx_EPy>`  means *"interpolate (in-place) the y-th EndPoint of the x-th NIC"*
 
 Values of `ETHx_IPy` and `ETHx_VIPy` are always merged together to produce `ETHx_EPy`. When `ETHx_VIPy` is undefined, then `ETHx_EPy` is always set to `ETHx_IPy` as a fallback, that way you can always have some valid "endpoints" even in non-HA scenarios (no VIPs defined).
 
@@ -78,6 +80,8 @@ CONTEXT = [
   ONEAPP_VNF_LB0_METHOD    = "NAT",
   ONEAPP_VNF_LB0_SCHEDULER = "rr", # "Round-robin".
 
+  # Static backends:
+
   ONEAPP_VNF_LB0_SERVER0_HOST = "172.20.0.104",
   ONEAPP_VNF_LB0_SERVER0_PORT = "8080",
   ONEAPP_VNF_LB0_SERVER1_HOST = "172.20.0.105",
@@ -105,6 +109,8 @@ CONTEXT = [
   ONEAPP_VNF_HAPROXY_LB0_IP   = "<ETH0_EP0>", # Interpolate the first "endpoint".
   ONEAPP_VNF_HAPROXY_LB0_PORT = "80",
 
+  # Static backends:
+
   ONEAPP_VNF_HAPROXY_LB0_SERVER0_HOST = "172.20.0.104",
   ONEAPP_VNF_HAPROXY_LB0_SERVER0_PORT = "8080",
   ONEAPP_VNF_HAPROXY_LB0_SERVER1_HOST = "172.20.0.105",
@@ -119,33 +125,37 @@ CONTEXT = [
 > To dynamically add and remove LBs the Virutal Router **cannot** be instantiated as an standalone VM. It has to be an OpenNebula Virtual Router or part of an OpenNebula flow.
 
 > [!IMPORTANT]
-> To dynamically add and remove LBs the OpenNebula Gate service needs to be configured
+> To dynamically add and remove LBs the OpenNebula Gate service needs to be configured.
 
 The procedure is as follows:
 
-1. Create a new Virtual Machine that includes the IP, and PORT pairs; and ``BACKEND = YES`` in its ``CONTEXT`` attribute.
-2. Update the Virtual Router context section with the new LB server data.
+1. Add `ONEAPP_VNF_LB_ONEGATE_ENABLED="YES"` or `ONEAPP_VNF_HAPROXY_ONEGATE_ENABLED="YES"` to the Virtual Router context, to set one or both LBs in the **dynamic** mode.
+2. Create a new Virtual Machine that includes the IP/HOST, and PORT pairs; and ``BACKEND = YES`` in its ``CONTEXT`` attribute (not required in OneFlow).
 
 ### Keepalived LVS
 
-Let's assume you already have deployed a Virtual Router in static mode with backends 172.20.0.104 and 172.20.0.105, as described above. To add a new backend.
-
-1. Create a new Virtual Machine, for example you could use the following template:
+Let's assume you already have deployed a Virtual Router in static mode with backends 172.20.0.104 and 172.20.0.105, as described above. To add a new backend. Create a new Virtual Machine, for example you could use the following template:
 
 ```dosini
-NAME = MyLB
+NAME = MyBackend
 ...
 NIC = [ NETWORK = "private" ]
 
+# The ONEGATE_* values below are created inside the "User Template" of the backend VM.
+
 ONEGATE_LB0_IP = "<ETH0_EP0>"
 ONEGATE_LB0_PORT = 80
+
+# Dynamic backends:
+
 ONEGATE_LB0_SERVER_HOST = "$NIC[IP, NETWORK=\"private\"]"
 ONEGATE_LB0_SERVER_PORT = 8080
 
 CONTEXT = [
+  ...
   NETWORK = YES,
   SSH_PUBLIC_KEY= "$USER[SSH_KEY]",
-  BACKEND = YES
+  BACKEND = YES, # NOTE: This isn't required when running inside OneFlow.
   ...
 ]
 ```
@@ -156,46 +166,30 @@ CONTEXT = [
 > [!IMPORTANT]
 > The LB's `ONEGATE_LBx_IP` / `ONEGATE_LBx_PORT` pair in the VM template **must** match those of a statically defined Virtual Router. **If this is not the case, then no change will be produced.**
 
-2. Update the Context of the **Virtual Router** to include the new LB:
-
-```dosini
-CONTEXT = [
-  ...
-  ONEAPP_VNF_LB0_SERVER3_HOST = 172.20.0.106,
-  ONEAPP_VNF_LB0_SERVER3_HOST = 8080,
-  ...
-]
-```
-
 ### HAProxy
 
-Equivalently you'll need to:
+Equivalently you'll need to create a VM that includes the following attributes in its template:
 
-1. Create a VM that includes the following attributes in its template:
 ```dosini
-NAME = MyLB
+NAME = MyBackend
 ...
 NIC = [ NETWORK = "private" ]
 
+# The ONEGATE_* values below are created inside the "User Template" of the backend VM.
+
 ONEGATE_HAPROXY_LB0_IP = "<ETH0_EP0>"
 ONEGATE_HAPROXY_LB0_PORT = 80
+
+# Dynamic backends:
+
 ONEGATE_HAPROXY_LB0_SERVER_HOST = "$NIC[IP, NETWORK=\"private\"]"
 ONEGATE_HAPROXY_LB0_SERVER_PORT = 8080
 
 CONTEXT = [
+  ...
   NETWORK = YES,
   SSH_PUBLIC_KEY= "$USER[SSH_KEY]",
-  BACKEND = YES
-  ...
-]
-```
-
-2. Update the Virtual Router context with the information of the new LB:
-```dosini
-CONTEXT = [
-  ...
-  ONEAPP_VNF_LB0_SERVER3_HOST = 172.20.0.106,
-  ONEAPP_VNF_LB0_SERVER3_HOST = 8080,
+  BACKEND = YES, # NOTE: This isn't required when running inside OneFlow.
   ...
 ]
 ```
@@ -243,7 +237,7 @@ In that sense mode 1. is superior to mode 2., because a "proper" VR can reverse-
 | `ONEGATE_LB[0-9]_SERVER_PORT`           | none           | Real server port                                                     |
 | `ONEGATE_LB[0-9]_SERVER_WEIGHT`         | `1`            | Real server weight                                                   |
 | `ONEGATE_LB[0-9]_SERVER_ULIMIT`         | `0` (disabled) | Real server upper limit on connections                               |
-| `ONEGATE_LB[0-9]_SERVER_LLIMIT`         | `0` (disabled) | Real server lower limit on connections         
+| `ONEGATE_LB[0-9]_SERVER_LLIMIT`         | `0` (disabled) | Real server lower limit on connections                               |
 
 ### HAProxy
 

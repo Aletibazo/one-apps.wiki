@@ -23,7 +23,7 @@ The following figure depicts the basic LAN topology assumed by the module:
      └────┬──────────────┬────────────┬────────────
     172.20.0.128   172.20.0.67   172.20.0.130
        ┌──┴──┐        ┌──┴──┐      ┌──┴──┐
-       │ VM1 │        │ VM1 │      │ VM1 │
+       │ VM1 │        │ VM2 │      │ VM3 │
        └─────┘        └─────┘      └─────┘
 ```
 
@@ -34,8 +34,8 @@ The following figure depicts the basic LAN topology assumed by the module:
 
 The following attributes control the basic configuration for NAT'ing:
 
-* ``ONEAPP_VNF_SDNAT4_ENABLED`` to activate the module
-* ``ONEAPP_VNF_SDNAT4_INTERFACES`` defines the public and private interfaces where the mapping occurs. Usually this identifies the *public* and *private* networks.
+* `ONEAPP_VNF_SDNAT4_ENABLED` to activate the module
+* `ONEAPP_VNF_SDNAT4_INTERFACES` defines the public and private interfaces where the mapping occurs. Usually this identifies the *public* and *private* networks.
 
 For the example above simply add:
 
@@ -50,7 +50,7 @@ CONTEXT = [
 
 ## Virtual Machine Configuration
 
-For those VMs that you want to forward the incoming traffic to, you need to add a network interface of type ``NIC_ALIAS`` attached to the *public network*, and label it with the ``EXTERNAL`` attribute. 
+For those VMs that you want to forward the incoming traffic to, you need to add a network interface of type `NIC_ALIAS` attached to the *public network*, and label it with the `EXTERNAL` attribute.
 
 ```shell
 $ onevm nic-attach backend_VM_name_or_ID <<'EOF'
@@ -63,29 +63,32 @@ EOF
 
 OpenNebula will perform the following actions:
 
-* The VM will get an IP lease from the public network. This IP **will not** be configured in the VM
-* The VR will discover the new  ``EXTERNAL`` IP allocation and it will configure the new external IP in its loopback interface for routing purposes. For example, for the 10.2.11.201 map you will see the following IP addresses in the VR:
+* The VM will get an IP lease from the public network. This IP **will not** be configured in the VM.
+* The VR will discover the new `EXTERNAL` IP allocation and it will configure the new external IP in its loopback interface for routing purposes. For example, for the 10.2.11.201 map you will see the following IP addresses in the VR:
+
 ```shell
-    $ ip addr show lo
-    1: lo: <LOOPBACK,UP,LOWER_UP> mtu 65536 qdisc noqueue state UNKNOWN group default qlen 1000
-        link/loopback 00:00:00:00:00:00 brd 00:00:00:00:00:00
-        inet 127.0.0.1/8 scope host lo
-           valid_lft forever preferred_lft forever
-        inet 10.2.11.201/32 scope global SDNAT4
-           valid_lft forever preferred_lft forever
-        inet6 ::1/128 scope host
-           valid_lft forever preferred_lft forever
+$ ip addr show lo
+1: lo: <LOOPBACK,UP,LOWER_UP> mtu 65536 qdisc noqueue state UNKNOWN group default qlen 1000
+    link/loopback 00:00:00:00:00:00 brd 00:00:00:00:00:00
+    inet 127.0.0.1/8 scope host lo
+       valid_lft forever preferred_lft forever
+    inet 10.2.11.201/32 scope global SDNAT4
+       valid_lft forever preferred_lft forever
+    inet6 ::1/128 scope host
+       valid_lft forever preferred_lft forever
 ```
-* It will also install DNAT and SNAT rules for the ``EXTERNAL`` IP. For example for the 10.2.11.201 map you will see the following iptables rules in the NAT table:
+
+* It will also install DNAT and SNAT rules for the `EXTERNAL` IP. For example for the `10.2.11.201` map you will see the following iptables rules in the NAT table:
+
 ```shell
-    $ iptables -t nat -vnL DNAT4
-    Chain DNAT4 (1 references)
-     pkts bytes target     prot opt in     out     source               destination
-        1    12 DNAT       0    --  *      *       0.0.0.0/0            10.2.11.201          to:172.20.0.128  
-    $ iptables -t nat -vnL SNAT4
-    Chain SNAT4 (1 references)
-     pkts bytes target     prot opt in     out     source               destination
-        1    34 SNAT       0    --  *      *       172.20.0.128         0.0.0.0/0            to:10.2.11.201
+$ iptables -t nat -vnL DNAT4
+Chain DNAT4 (1 references)
+ pkts bytes target     prot opt in     out     source               destination
+    1    12 DNAT       0    --  *      *       0.0.0.0/0            10.2.11.201          to:172.20.0.128
+$ iptables -t nat -vnL SNAT4
+Chain SNAT4 (1 references)
+ pkts bytes target     prot opt in     out     source               destination
+    1    34 SNAT       0    --  *      *       172.20.0.128         0.0.0.0/0            to:10.2.11.201
 ```
 
 Connecting to `10.2.11.201` should forward all packets for all protocols, both ways, for example (*note*, there is no 10.2.11.0/24 ip configured in the VM):

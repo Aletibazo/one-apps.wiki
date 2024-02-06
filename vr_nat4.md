@@ -20,7 +20,7 @@ The following figure depicts the basic LAN topology assumed by the module:
      │   private network (e.g. 192.168.0.0/24)
      └────┬───────────┬────────────┬──────────
        ┌──┴──┐     ┌──┴──┐      ┌──┴──┐
-       │ VM1 │     │ VM1 │      │ VM1 │
+       │ VM1 │     │ VM2 │      │ VM3 │
        └─────┘     └─────┘      └─────┘
 ```
 
@@ -28,8 +28,8 @@ The following figure depicts the basic LAN topology assumed by the module:
 
 The following attributes control the basic configuration for NAT'ing:
 
-* ``ONEAPP_VNF_NAT4_ENABLED`` to activate the module
-* ``ONEAPP_VNF_NAT4_INTERFACES_OUT`` defines the public interface
+* `ONEAPP_VNF_NAT4_ENABLED` to activate the module
+* `ONEAPP_VNF_NAT4_INTERFACES_OUT` defines the public interface
 
 For example, for the example above simply add:
 
@@ -57,4 +57,3 @@ Chain NAT4 (1 references)
 |:---------------------------------|:--------|:-------------------------------------------------------|
 | `ONEAPP_VNF_NAT4_ENABLED`        | `NO`    | Enable/Disable NAT feature (`YES/NO`)                  |
 | `ONEAPP_VNF_NAT4_INTERFACES_OUT` | no NICs | **Mandatory**: Outgoing NICs for NAT (`<[!]ethX> ...`) |
-

@@ -50,15 +50,15 @@ NIC = [ NETWORK = private, FLOATING_IP = "YES" ]
 > [!NOTE]
 > Since OpenNebula 6.8.2+ there is a related feature *"floating only"*, i.e. `FLOATING_ONLY = "YES"` attached to a NIC section (`NIC = [ ..., FLOATING_ONLY = "YES", ... ]`). When enabled, VR gets the VIP, but no other IP addresses are taken from the AR (this is ideal for **public** VNETs). **Note** that in this case, the interface with *"floating_only"* will not run VRRP.
 
-When the Virtual Router instances are created, OpenNebula will automatically set the following context attributes for each NIC
+When the Virtual Router instances are created, OpenNebula will automatically set the following context attributes for each NIC:
 
-| Parameter                      | Description                                         |
-|--------------------------------|-----------------------------------------------------|
-| `VROUTER_ID`                   | VR ID in OpenNebula database                        |
-| `VROUTER_KEEPALIVED_ID`        | ID used as **virtual_router_id** (`1-255`)          |
-| `VROUTER_KEEPALIVED_PASSWORD`  | Global VR password (`max 8 characters`)             |
-| `ETHx_VROUTER_IP`              | "floating IP" attached (if requested) for ethX      |
-| `ETHx_VROUTER_MANAGEMENT`      | Set ethX a management interface (`YES/NO`)          |
+| Parameter                     | Description                                    |
+|-------------------------------|------------------------------------------------|
+| `VROUTER_ID`                  | VR ID in OpenNebula database                   |
+| `VROUTER_KEEPALIVED_ID`       | ID used as **virtual_router_id** (`1-255`)     |
+| `VROUTER_KEEPALIVED_PASSWORD` | Global VR password (`max 8 characters`)        |
+| `ETHx_VROUTER_IP`             | "floating IP" attached (if requested) for ethX |
+| `ETHx_VROUTER_MANAGEMENT`     | Set ethX a management interface (`YES/NO`)     |
 
 
 > [!IMPORTANT]
@@ -72,7 +72,7 @@ All module configuration attributes are set from the virtual router definition, 
 
 | Parameter                             | Default                        | Description                                         |
 |---------------------------------------|--------------------------------|-----------------------------------------------------|
-| `ONEAPP_VROUTER_ETHx_VIP0`            | ETHx_VROUTER_IP                | Primary VIP for ethX                                | 
+| `ONEAPP_VROUTER_ETHx_VIP0`            | ETHx_VROUTER_IP                | Primary VIP for ethX                                |
 | `ONEAPP_VROUTER_ETHx_VIP<1-9>`        | none                           | Optional VIPs for ethX                              |
 | `ONEAPP_VNF_KEEPALIVED_INTERFACES`    | all NICs                       | List of managed NICs (`<[!]ethX> ...`)              |
 | `ONEAPP_VNF_KEEPALIVED_PASSWORD`      | VROUTER_KEEPALIVED_PASSWORD    | Global VR password (`max 8 characters`)             |
@@ -84,5 +84,3 @@ All module configuration attributes are set from the virtual router definition, 
 | `ONEAPP_VNF_KEEPALIVED_ETHx_VRID`     | ONEAPP_VNF_KEEPALIVED_VRID     | ID used as **virtual_router_id** for ethX (`1-255`) |
 | `ONEAPP_VNF_KEEPALIVED_ETHx_SKIP`     | `NO`                           | Exclude `ETHx` from VRRP traffic                    |
 | `ONEAPP_VNF_KEEPALIVED_ETHx_INTERVAL` | ONEAPP_VNF_KEEPALIVED_INTERVAL | Advertising interval for ethX (`seconds`)           |
-
-

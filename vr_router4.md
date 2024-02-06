@@ -11,8 +11,8 @@ This feature selectively controls IP forwarding via `sysctl`. This is a basic fe
 
 The following attributes control the basic forwarding configuration:
 
-* ``ONEAPP_VNF_ROUTER4_ENABLED`` enabled by default.
-* ``ONEAPP_VNF_ROUTER4_INTERFACES`` list of interface names to forward packets
+* `ONEAPP_VNF_ROUTER4_ENABLED` enabled by default.
+* `ONEAPP_VNF_ROUTER4_INTERFACES` list of interface names to forward packets
 
 For exaxmple, when three NICs (`eth0`, `eth1`, `eth2`) are attached to a VR:
 
@@ -36,7 +36,7 @@ net.ipv4.conf.eth0.forwarding = 1
 net.ipv4.conf.eth1.forwarding = 1
 net.ipv4.conf.eth2.forwarding = 0
 ```
-## Context Configuration Attributes 
+## Context Configuration Attributes
 
 | Parameter                       | Default  | Description                              |
 | :---                            | :---     | :---                                     |

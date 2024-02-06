@@ -18,10 +18,10 @@ For example, to configure a Virtual Router as DHCP server and default gateway fo
 ```dosini
 CONTEXT = [
   ...
-    ONEAPP_VNF_DHCP4_ENABLED    = "YES",
-    ONEAPP_VNF_DHCP4_INTERFACES = "eth1",
-    ONEAPP_VNF_DHCP4_GATEWAY = "<ETH1_EP0>", # the "global" default
-    ONEAPP_VNF_DHCP4_DNS     = "1.1.1.1",    # the "global" default
+  ONEAPP_VNF_DHCP4_ENABLED    = "YES",
+  ONEAPP_VNF_DHCP4_INTERFACES = "eth1",
+  ONEAPP_VNF_DHCP4_GATEWAY    = "<ETH1_EP0>", # the "global" default
+  ONEAPP_VNF_DHCP4_DNS        = "1.1.1.1",    # the "global" default
   ...
 ]
 ```
@@ -35,17 +35,17 @@ Similarly to the [IP Address Placeholders](vr_balancing#p-addresses-placeholders
 
 ```dosini
 CONTEXT = [
-    ...
-    ONEAPP_VNF_DHCP4_ENABLED    = "YES",
-    ONEAPP_VNF_DHCP4_INTERFACES = "eth1",
+  ...
+  ONEAPP_VNF_DHCP4_ENABLED    = "YES",
+  ONEAPP_VNF_DHCP4_INTERFACES = "eth1",
 
-    ONEAPP_VNF_DHCP4_GATEWAY = "<ETH1_EP0>", # the "global" default
-    ONEAPP_VNF_DHCP4_DNS     = "1.1.1.1",    # the "global" default
+  ONEAPP_VNF_DHCP4_GATEWAY = "<ETH1_EP0>", # the "global" default
+  ONEAPP_VNF_DHCP4_DNS     = "1.1.1.1",    # the "global" default
 
-    ONEAPP_VNF_DHCP4_ETH1_GATEWAY = "<ETH1_VIP0>",
-    ONEAPP_VNF_DHCP4_ETH1_DNS     = "<ETH1_VIP0>",
-    ...
-]
+  ONEAPP_VNF_DHCP4_ETH1_GATEWAY = "<ETH1_VIP0>",
+  ONEAPP_VNF_DHCP4_ETH1_DNS     = "<ETH1_VIP0>",
+  ...
+],
 ```
 
 ## Context Configuration Attributes
@@ -65,4 +65,3 @@ CONTEXT = [
 | `ONEAPP_VNF_DHCP4_ETHx_DNS`         | none     | Custom interface pool DNS (`<IP> ...`)                            |
 | `ONEAPP_VNF_DHCP4_ETHx_GATEWAY`     | none     | Custom interface pool gateway (`<IP> ...`)                        |
 | `ONEAPP_VNF_DHCP4_ETHx_MTU`         | none     | Custom interface pool MTU option (`integer`)                      |
-
