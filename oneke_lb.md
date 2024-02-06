@@ -2,7 +2,7 @@
 
 # Load Balancing
 
-OneKE includes to load balancing componentes:
+OneKE includes the following load balancing components:
   - Cilium
   - MetalLB
 
