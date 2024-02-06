@@ -20,8 +20,6 @@ Configuration parameters are passed to the contextualization packages through th
     ]
 ```
 
-
-
 ## Network Configuration
 
 OpenNebula does not rely on a DHCP server to configure networking in the Virtual Machines. To do this configuration it injects the network information in the contextualization section. This is done with option ``NETWORK = "YES"``:
@@ -33,6 +31,8 @@ CONTEXT = [
 ```
 
 When OpenNebula finds this option it adds the IP information for each of the network interfaces configured plus extra information that resides in the Virtual Network template, like DNS, gateway and network mask.
+
+### Guest Network Management Service
 
 The context scripts provide flexibility in selecting the guest network management service, responsible for assigning IP addresses, configuring routes, and initializing interfaces within the guest OS. By setting the context variable `NETCFG_TYPE`, users can choose from various network configuration types. 
 
