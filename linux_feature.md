@@ -115,8 +115,8 @@ CONTEXT = [
 ]
 ```
 
-:green_book: Note that this password is encrypted both within the virtual machine and in the virtual machine template.
-
+> [!NOTE]
+> This password is encrypted both within the virtual machine and in the virtual machine template.
 
 ## Execute Scripts on Boot
 
