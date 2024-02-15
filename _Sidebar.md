@@ -18,6 +18,7 @@
 * OneKE (OpenNebula Kubernetes Edition)
   * [Release Notes](oneke_release)
   * [Overview](oneke_intro)
+  * [Quick Start](oneke_quick)
   * [Architecture](oneke_architecture)
   * [Kubernetes Components](oneke_components)
     * [Persistent Storage](oneke_longhorn)
