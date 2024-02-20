@@ -221,12 +221,12 @@ In that sense mode 1. is superior to mode 2., because a "proper" VR can reverse-
 | `ONEAPP_VNF_LB_FWMARK_OFFSET`           | `10000`        | Default starting firewall mark for LVS/IPVS                          |
 |                                         |                |                                                                      |
 | `ONEAPP_VNF_LB[0-9]_IP`                 | none           | **Mandatory**: Load balanced IP address                              |
-| `ONEAPP_VNF_LB[0-9]_PORT`               | none           | **Mandatory**: IP port to specify connection                         |
+| `ONEAPP_VNF_LB[0-9]_PORT`               | none           | **Optional**: IP port to specify connection                          |
 | `ONEAPP_VNF_LB[0-9]_PROTOCOL`           | `UDP`          | IP protocol to specify connection (`TCP or UDP`)                     |
 | `ONEAPP_VNF_LB[0-9]_METHOD`             | `NAT`          | LVS/IPVS method (`NAT or DR`)                                        |
 | `ONEAPP_VNF_LB[0-9]_SCHEDULER`          | `wlc`          | LVS/IPVS scheduler                                                   |
 | `ONEAPP_VNF_LB[0-9]_SERVER[0-9]_HOST`   | none           | Real server address (`IP or hostname`)                               |
-| `ONEAPP_VNF_LB[0-9]_SERVER[0-9]_PORT`   | none           | Real server port                                                     |
+| `ONEAPP_VNF_LB[0-9]_SERVER[0-9]_PORT`   | none           | **Optional**: Real server port                                       |
 | `ONEAPP_VNF_LB[0-9]_SERVER[0-9]_WEIGHT` | `1`            | Real server weight                                                   |
 | `ONEAPP_VNF_LB[0-9]_SERVER[0-9]_ULIMIT` | `0` (disabled) | Real server upper limit on connections                               |
 | `ONEAPP_VNF_LB[0-9]_SERVER[0-9]_LLIMIT` | `0` (disabled) | Real server lower limit on connections                               |
@@ -238,6 +238,9 @@ In that sense mode 1. is superior to mode 2., because a "proper" VR can reverse-
 | `ONEGATE_LB[0-9]_SERVER_WEIGHT`         | `1`            | Real server weight                                                   |
 | `ONEGATE_LB[0-9]_SERVER_ULIMIT`         | `0` (disabled) | Real server upper limit on connections                               |
 | `ONEGATE_LB[0-9]_SERVER_LLIMIT`         | `0` (disabled) | Real server lower limit on connections                               |
+
+> [!WARNING]
+> In the static scenario parameters `ONEAPP_VNF_LB[0-9]_PORT` and `ONEAPP_VNF_LB[0-9]_SERVER[0-9]_PORT` are optional, when undefined, LVS assumes **all** ports have to be forwarded. In result a mapping similar to `SDNAT4`is created, the differences are that (unlike `SDNAT4`) it's unidirectional and load-balanced. **Since LVS takes precedence over ports opened in the VR, you may lose SSH access to your VR instance when misconfigured.**
 
 ### HAProxy
 
