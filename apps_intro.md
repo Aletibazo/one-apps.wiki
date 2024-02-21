@@ -37,7 +37,7 @@ This stage configures the installed services on the virtual machine (with defaul
 
 For example for the [WordPress Appliance](wp_intro): create database, configure connections, setup web virtual hosts and place SSL certificates, enable and start web server and database
 
-### Bootstrap
+### Bootstrap (Optional)
 
 Bootstrap is an optional stage, It makes additional configuration of the running service based on user-provided contextualization parameters. There are no defaults for this stage, it's skipped if all required parameters aren't specified.
 

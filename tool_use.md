@@ -25,6 +25,8 @@ Available services:
     service_Wordpress service_VRouter service_OneKE service_OneKEa
 ```
 
+The build must be done as the user `root`, otherwise the postprocessing stage where the machine ID is erased will fail.
+
 The products of the building process are stored in the following folders:
 * Linux context packages in `context-linux/out/` folder
 * Linux context packages in `context-windows/out/` folder

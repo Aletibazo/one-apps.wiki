@@ -4,7 +4,19 @@
 
 Any Linux distribution can be used to build the contextualization packages and appliances. However it is probably easier to meet the dependencies below either with a deb based system (e.g. Debian or Ubuntu) or with Fedora.
 
-## Software Dependencies  
+## Hardware Requirements
+
+The host where the build will take should be decent hardware considering that it will launch several VMs, possibly in parallel if you decide so, and it will also generate lots of qcow2 images created from multiple ISOs. In general
+
+- RAM: 8GB+
+- CPU: 2+
+- Disk: 40GB+
+
+Having little memory or low disk space can result in OOM during the build process or a full disk scenario which requires its own set of troubleshooting.
+
+KVM acceleration is required to build the appliances.
+
+## Software Dependencies
 
 ### Linux Context Packages
 * Ruby
@@ -58,3 +70,5 @@ The following ansible tasks can be included in your playbooks to automate the in
     executable: /bin/bash
     creates: /usr/local/bin/fpm
 ```
+
+It is recommended that you use a recent ansible version. Ansible < 2.10 will not successfully execute the last step. This ansible tasks do not include the build requirements for generating the windows context packages.
