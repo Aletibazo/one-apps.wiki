@@ -51,9 +51,35 @@ Chain NAT4 (1 references)
 12345 6789K MASQUERADE  0    --  *      eth0    0.0.0.0/0            0.0.0.0/0
 ```
 
+## Static, DNAT-based port-forwarding
+
+You can define static DNAT port-forwarding rules for the NAT4 module, for example:
+
+```dosini
+CONTEXT = [
+  ...
+  ONEAPP_VNF_NAT4_PORT_FWD0 = "1.2.3.4:1234:10.11.12.13:4321",
+  ONEAPP_VNF_NAT4_PORT_FWD1 = "5.6.7.8:1234:10.11.12.13",
+  ONEAPP_VNF_NAT4_PORT_FWD2 = "1234:10.11.12.13:4321",
+  ONEAPP_VNF_NAT4_PORT_FWD3 = "2345:10.11.12.13",
+  ONEAPP_VNF_NAT4_PORT_FWD4 = "<ETH0_EP0>:1234:10.11.12.13:4321",
+  ONEAPP_VNF_NAT4_PORT_FWD5 = "<ETH1_EP0>:4321:10.11.12.13",
+  ...
+]
+```
+
+The syntax is similar to `ssh -L` local forwarding, i.e. `old_dest:old_port:new_dest:new_port`, where `old_dest` and `new_port` are **optional**.
+
+> [!NOTE]
+> You can use `<ETHx_IPy>`, `<ETHx_EPy>` and `<ETHx_VIPy>` to interpolate the value for `old_dest`.
+
+> [!IMPORTANT]
+> The mappings are defined in the **PREROUTING** chain in iptables for both **TCP** and **UDP** protocols.
+
 ## Context Configuration Attributes
 
-| Parameter                        | Default | Description                                            |
-|:---------------------------------|:--------|:-------------------------------------------------------|
-| `ONEAPP_VNF_NAT4_ENABLED`        | `NO`    | Enable/Disable NAT feature (`YES/NO`)                  |
-| `ONEAPP_VNF_NAT4_INTERFACES_OUT` | no NICs | **Mandatory**: Outgoing NICs for NAT (`<[!]ethX> ...`) |
+| Parameter                        | Default   | Description                                                           |
+|:---------------------------------|:----------|:----------------------------------------------------------------------|
+| `ONEAPP_VNF_NAT4_ENABLED`        | `NO`      | Enable/Disable NAT feature (`YES/NO`)                                 |
+| `ONEAPP_VNF_NAT4_INTERFACES_OUT` | no NICs   | **Mandatory**: Outgoing NICs for NAT (`<[!]ethX> ...`)                |
+| `ONEAPP_VNF_NAT4_PORT_FWD[0-9]`  | undefined | Define a static DNAT mapping (`old_dest:old_port:new_dest:new_port`). |
