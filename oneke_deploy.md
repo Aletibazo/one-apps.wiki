@@ -350,7 +350,10 @@ $ oneflow-template update 'Service OneKE 1.27' /tmp/OneKE-update.json
 
 ## Deploying with Terraform
 
-An example `HCL2` file could look like this:
+> [!NOTE]
+> You can learn more about the OpenNebula Terraform Provider [here](https://registry.terraform.io/providers/OpenNebula/opennebula/latest/docs).
+
+An example `HCL2` single-file config to deploy a basic non-Airgapped / non-HA OneKE instance could look like this:
 
 ```hcl
 terraform {
@@ -534,19 +537,8 @@ resource "opennebula_service" "oneke" {
 }
 ```
 
-> [!NOTE]
+> [!IMPORTANT]
 > The script above takes care of downloading templates and images, no preliminary `oneflow export` operation is required.
-
-
-
-
-
-
-
-
-
-
-
 
 ## Deployment Customization
 
