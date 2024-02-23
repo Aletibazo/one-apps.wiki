@@ -22,7 +22,7 @@ Details for each release are available on the [release page](https://github.com/
       <td></td></tr>
   <tr><td>Multi-Master</td>
       <td></td></tr>
-  <tr><td>Airgapped install (<b>OneKE 1.27a</b>)</td>
+  <tr><td>Airgapped install (<b>OneKE 1.27 Airgapped</b>)</td>
       <td></td></tr>
 </table>
 

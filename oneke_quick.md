@@ -61,7 +61,7 @@ Private Network              │                   │
 > IDs are automatically assigned and their actual values depend on the state of the OpenNebula cluster at hand.
 
 > [!IMPORTANT]
-> You can also use the `Service OneKE 1.27a`, the airgapped version that includes all the docker images required for initial deployment (without the Internet connection).
+> You can also use the `Service OneKE 1.27 Airgapped`, the airgapped version that includes all the docker images required for initial deployment (without the Internet connection).
 
 2. [*Optional*] Adjust Flow and VM templates to meet you needs. (You may want to increase `CPU` and `MEMORY` for workers, add `HOT_RESIZE=[...]` or setup anti-affined VM groups, etc...)
 

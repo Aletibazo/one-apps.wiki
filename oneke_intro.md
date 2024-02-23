@@ -9,7 +9,7 @@ OneKE is a minimal [hyperconverged](https://en.wikipedia.org/wiki/Hyper-converge
 The latest version of OneKE can be downloaded from the OpenNebula public Marketplace:
 
 * [Service OneKE 1.27](https://marketplace.opennebula.io/appliance/7c82d610-73f1-47d1-a85a-d799e00c631e)
-* [Service OneKE 1.27a](https://marketplace.opennebula.io/appliance/6f97fe15-0d4f-4a13-9cec-1766cd2bf225)
+* [Service OneKE 1.27 Airgapped](https://marketplace.opennebula.io/appliance/6f97fe15-0d4f-4a13-9cec-1766cd2bf225)
 
 ## Components
 

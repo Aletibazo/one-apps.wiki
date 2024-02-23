@@ -49,7 +49,7 @@ Private Network    │         │              │           │             �
  └ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─┘ └ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ┘ └ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─┘
 ```
 
-1. Download the `Service OneKE 1.27` (or the *airgapped* version `Service OneKE 1.27a`):
+1. Download the `Service OneKE 1.27` (or the *airgapped* version `Service OneKE 1.27 Airgapped`):
 
    ```shell
    $ onemarketapp export 'Service OneKE 1.27' 'Service OneKE 1.27' --datastore 1
