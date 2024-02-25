@@ -365,11 +365,21 @@ terraform {
   }
 }
 
-variable "one" {
-  type = object({
-    host = string
-    pswd = string
-  })
+variable "one_user" {
+  type = string
+  description = "User account name to authenticate with OpenNebula"
+#  default = "oneadmin"
+}
+
+variable "one_password" {
+  type = string
+  description = "Password for the user account to authenticate with OpenNebula"
+}
+
+variable "one_host" {
+  type = string
+  description = "Hostname or IP of the host where OpenNebula is running"
+#  default = "localhost"
 }
 
 data "http" "appliances" {
@@ -415,10 +425,10 @@ locals {
 }
 
 provider "opennebula" {
-  endpoint      = "http://${var.one.host}:2633/RPC2"
-  flow_endpoint = "http://${var.one.host}:2474"
-  username      = "oneadmin"
-  password      = var.one.pswd
+  endpoint      = "http://${var.one_host}:2633/RPC2"
+  flow_endpoint = "http://${var.one_host}:2474"
+  username      = var.one_user
+  password      = var.one_password
 }
 
 resource "opennebula_image" "oneke" {
