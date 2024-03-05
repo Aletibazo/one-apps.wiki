@@ -56,7 +56,7 @@ $ onevnet show private -j | jq -r .VNET.TEMPLATE.DNS
 
 ## IP / VIP / EP Local-Zone Domain Names
 
-Similarly to [IP / VIP / EP Placeholders](vr_balancing#ip--vip--ep-placeholders) same logic is reused by the DNS feature. When `ONEAPP_VNF_DNS_CLUSTER_DOMAIN` context variable is non-empty, then the recursor (unbound) exposes `ipX.ethY.<ONEAPP_VNF_DNS_CLUSTER_DOMAIN>`, `vipX.ethY.<ONEAPP_VNF_DNS_CLUSTER_DOMAIN>`, `epX.ethY.<ONEAPP_VNF_DNS_CLUSTER_DOMAIN>` domain names, so they can be accessed from VNETs attached to the VR.
+Similarly to [IP / VIP / EP Placeholders](vr_balancing#ip-addresses-placeholders) same logic is reused by the DNS feature. When `ONEAPP_VNF_DNS_CLUSTER_DOMAIN` context variable is non-empty, then the recursor (unbound) exposes `ipX.ethY.<ONEAPP_VNF_DNS_CLUSTER_DOMAIN>`, `vipX.ethY.<ONEAPP_VNF_DNS_CLUSTER_DOMAIN>`, `epX.ethY.<ONEAPP_VNF_DNS_CLUSTER_DOMAIN>` domain names, so they can be accessed from VNETs attached to the VR.
 
 The primary use case for these domain names would be to always have identical endpoints regardless of the underlying VNETs / subnets / IP addresses. So for example an internal VM could access a service behind TCP LB via `https://ep0.eth0.vr`. This especially makes a lot of sense for OneFlow services which can be instantiated multiple times requiring minimal configuration.
 
