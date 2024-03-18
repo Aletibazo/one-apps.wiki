@@ -154,7 +154,7 @@ ONEGATE_LB0_SERVER_PORT = 8080
 CONTEXT = [
   ...
   NETWORK = YES,
-  SSH_PUBLIC_KEY= "$USER[SSH_KEY]",
+  SSH_PUBLIC_KEY = "$USER[SSH_KEY]",
   BACKEND = YES, # NOTE: This isn't required when running inside OneFlow.
   ...
 ]
@@ -188,7 +188,7 @@ ONEGATE_HAPROXY_LB0_SERVER_PORT = 8080
 CONTEXT = [
   ...
   NETWORK = YES,
-  SSH_PUBLIC_KEY= "$USER[SSH_KEY]",
+  SSH_PUBLIC_KEY = "$USER[SSH_KEY]",
   BACKEND = YES, # NOTE: This isn't required when running inside OneFlow.
   ...
 ]
