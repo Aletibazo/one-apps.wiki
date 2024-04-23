@@ -403,7 +403,7 @@ backend lb0_5432
 ```
 
 ```shell
-cat /etc/haproxy/servers.cfg
+$ cat /etc/haproxy/servers.cfg
 frontend lb0_5432
     mode tcp
     bind 10.2.11.203:5432
