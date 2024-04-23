@@ -132,7 +132,7 @@ persistentvolume/pvc-5b0f9618-b840-4544-bccc-6479c83b49d3   4Gi        RWO      
 ```
 
 > [!IMPORTANT]
-> The `Retain reclaim policy <https://kubernetes.io/docs/concepts/storage/persistent-volumes/#retain>`_ may protect your persistent data from accidental removal. Always back up your data!
+> The [Retain reclaim policy](https://kubernetes.io/docs/concepts/storage/persistent-volumes/#retain>) may protect your persistent data from accidental removal. Always back up your data!
 
 ### Create an NGINX Deployment
 
