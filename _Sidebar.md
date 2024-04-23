@@ -45,3 +45,5 @@
   * [Release Notes](wp_release)
   * [Overview](wp_intro)
   * [Features and usage](wp_feature)
+* Development
+  * [Virtual Router](vr_devel)

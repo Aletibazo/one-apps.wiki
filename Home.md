@@ -56,3 +56,5 @@ The OpenNebula Apps project offers a comprehensive suite of tools to construct s
   * [Release Notes](wp_release)
   * [Overview](wp_intro)
   * [Features and usage](wp_feature)
+* Development
+  * [Virtual Router](vr_devel)
