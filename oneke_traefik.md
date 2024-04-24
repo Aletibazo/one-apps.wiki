@@ -60,3 +60,6 @@ graph LR;
 > [!IMPORTANT]
 > To deploy Traefik:
 > - Set `ONEAPP_K8S_TRAEFIK_ENABLED` to "YES".
+
+> [!WARNING]
+> Since Traefik 3.0.0 `apiVersion: traefik.io/v1alpha1` must be used in CRD objects.

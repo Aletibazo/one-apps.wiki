@@ -8,20 +8,20 @@ OneKE is a minimal [hyperconverged](https://en.wikipedia.org/wiki/Hyper-converge
 
 The latest version of OneKE can be downloaded from the OpenNebula public Marketplace:
 
-* [Service OneKE 1.27](https://marketplace.opennebula.io/appliance/7c82d610-73f1-47d1-a85a-d799e00c631e)
-* [Service OneKE 1.27 Airgapped](https://marketplace.opennebula.io/appliance/6f97fe15-0d4f-4a13-9cec-1766cd2bf225)
+* [Service OneKE 1.29](https://marketplace.opennebula.io/appliance/591dd3f1-220f-46a5-83f4-31031c753b8a)
+* [Service OneKE 1.29 Airgapped](https://marketplace.opennebula.io/appliance/6f97fe15-0d4f-4a13-9cec-1766cd2bf225)
 
 ## Components
 
 | Component                   | Version                                                                   |
 |-----------------------------|---------------------------------------------------------------------------|
 | Ubuntu                      | 22.04 LTS                                                                 |
-| Kubernetes/RKE2             | v1.27.2+rke2r1                                                            |
-| CNI/RKE2                    | v1.27.2+rke2r1                                                            |
-| Longhorn                    | 1.4.1                                                                     |
-| MetalLB                     | 0.13.9                                                                    |
-| Traefik                     | 2.10.0                                                                    |
-| Contextualization package   | 6.6.1                                                                     |
+| Kubernetes/RKE2             | v1.29.4+rke2r1                                                            |
+| CNI/RKE2                    | v1.29.4+rke2r1                                                            |
+| Longhorn                    | 1.6.1                                                                     |
+| MetalLB                     | 0.14.5                                                                    |
+| Traefik                     | 3.0.0                                                                     |
+| Contextualization package   | 6.10.0                                                                    |
 
 ## Requirements
 

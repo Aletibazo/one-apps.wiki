@@ -45,16 +45,22 @@ $ gawk -i inplace -f- ~/.kube/config <<'EOF'
 EOF
 ```
 
+Since OneKE 1.29, it's also possible to extract kubeconfig file from *user template* of any master VMs in the master role, for example:
+
+```shell
+onevm show 'master_0_(service_1)' --json | jq -r '.VM.USER_TEMPLATE.ONEKE_KUBECONFIG|@base64d' | install -m u=rw,go= -D /dev/fd/0 ~/.kube/config
+```
+
 And then your local `kubectl` command should work just fine:
 
 ```shell
 $ kubectl get nodes
 NAME                    STATUS   ROLES                       AGE    VERSION
-oneke-ip-172-20-0-101   Ready    control-plane,etcd,master   33m    v1.27.2+rke2r1
-oneke-ip-172-20-0-102   Ready    <none>                      28m    v1.27.2+rke2r1
-oneke-ip-172-20-0-103   Ready    <none>                      28m    v1.27.2+rke2r1
-oneke-ip-172-20-0-104   Ready    control-plane,etcd,master   12m    v1.27.2+rke2r1
-oneke-ip-172-20-0-105   Ready    control-plane,etcd,master   10m    v1.27.2+rke2r1
+oneke-ip-172-20-0-101   Ready    control-plane,etcd,master   33m    v1.29.4+rke2r1
+oneke-ip-172-20-0-102   Ready    <none>                      28m    v1.29.4+rke2r1
+oneke-ip-172-20-0-103   Ready    <none>                      28m    v1.29.4+rke2r1
+oneke-ip-172-20-0-104   Ready    control-plane,etcd,master   12m    v1.29.4+rke2r1
+oneke-ip-172-20-0-105   Ready    control-plane,etcd,master   10m    v1.29.4+rke2r1
 ```
 
 > [!IMPORTANT]
@@ -88,11 +94,11 @@ and then run `kubectl` in another terminal:
 ```shell
 $ kubectl get nodes
 NAME                    STATUS   ROLES                       AGE    VERSION
-oneke-ip-172-20-0-101   Ready    control-plane,etcd,master   58m    v1.27.2+rke2r1
-oneke-ip-172-20-0-102   Ready    <none>                      52m    v1.27.2+rke2r1
-oneke-ip-172-20-0-103   Ready    <none>                      52m    v1.27.2+rke2r1
-oneke-ip-172-20-0-104   Ready    control-plane,etcd,master   31m    v1.27.2+rke2r1
-oneke-ip-172-20-0-105   Ready    control-plane,etcd,master   29m    v1.27.2+rke2r1
+oneke-ip-172-20-0-101   Ready    control-plane,etcd,master   58m    v1.29.4+rke2r1
+oneke-ip-172-20-0-102   Ready    <none>                      52m    v1.29.4+rke2r1
+oneke-ip-172-20-0-103   Ready    <none>                      52m    v1.29.4+rke2r1
+oneke-ip-172-20-0-104   Ready    control-plane,etcd,master   31m    v1.29.4+rke2r1
+oneke-ip-172-20-0-105   Ready    control-plane,etcd,master   29m    v1.29.4+rke2r1
 ```
 
 ## Usage Examples
@@ -204,7 +210,8 @@ spec:
       port: 80
       targetPort: 80
 ---
-apiVersion: traefik.containo.us/v1alpha1
+# In Traefik < 3.0.0 it used to be "apiVersion: traefik.containo.us/v1alpha1".
+apiVersion: traefik.io/v1alpha1
 kind: IngressRoute
 metadata:
   name: nginx
@@ -292,10 +299,13 @@ K8s clusters can be upgraded with the
 ```shell
 #!/usr/bin/env bash
 
-: "${SUC_VERSION:=0.9.1}"
-: "${RKE2_VERSION:=v1.24.2-rc2+rke2r1}"
+: "${SUC_VERSION:=0.13.4}"
+: "${RKE2_VERSION:=v1.29.4+rke2r1}"
 
 set -o errexit -o nounset
+
+# Deploy CRDs.
+kubectl apply -f "https://github.com/rancher/system-upgrade-controller/releases/download/v${SUC_VERSION}/crd.yaml"
 
 # Deploy the System Upgrade Controller.
 kubectl apply -f "https://github.com/rancher/system-upgrade-controller/releases/download/v${SUC_VERSION}/system-upgrade-controller.yaml"
@@ -366,6 +376,8 @@ spec:
   cordon: true
   drain:
     force: true
+    ignoreDaemonSets: true
+    timeout: 0
   upgrade:
     image: rancher/rke2-upgrade
   version: "$RKE2_VERSION"
@@ -378,26 +390,26 @@ kubectl label nodes --all rke2-upgrade=true
 > [!IMPORTANT]
 > To make the upgrade happen RKE2 needs to be able to download various docker images, that's why enabling access to the public Internet during the upgrade procedure is recommended.
 
-### Component Upgrade
+### Component Upgrade (INCOMPLETE!)
 
 By default OneKE deploys Longhorn, Traefik, and MetalLB during cluster bootstrap. All these apps are deployed
-as **Addons** using [RKE2's Helm Integration](https://docs.rke2.io/helm/#helm-integration) and official Helm charts. To illustrate the process let's upgrade Traefik Helm chart from the `10.23.0` to the `10.24.0` version according to these
+as **Addons** using [RKE2's Helm Integration](https://docs.rke2.io/helm/#helm-integration) and official Helm charts. To illustrate the process let's upgrade Traefik Helm chart from the `23.0.0` to the `28.0.0` version according to these
 four basic steps:
 
 1. To avoid downtime make sure the number of worker nodes is at least `2` so `2` (anti-affined) Traefik replicas are running.
 
 ```shell
-$ oneflow scale 'Service OneKE 1.24' worker 2
-$ oneflow show 'Service OneKE 1.24'
+$ oneflow scale 'Service OneKE 1.29' worker 2
+$ oneflow show 'Service OneKE 1.29'
 ...
 LOG MESSAGES
-06/30/22 21:32 [I] New state: DEPLOYING_NETS
-06/30/22 21:32 [I] New state: DEPLOYING
-06/30/22 21:39 [I] New state: RUNNING
-06/30/22 21:54 [I] Role worker scaling up from 1 to 2 nodes
-06/30/22 21:54 [I] New state: SCALING
-06/30/22 21:56 [I] New state: COOLDOWN
-06/30/22 22:01 [I] New state: RUNNING
+05/13/24 13:32 [I] New state: DEPLOYING_NETS
+05/13/24 13:32 [I] New state: DEPLOYING
+05/13/24 13:39 [I] New state: RUNNING
+05/13/24 13:54 [I] Role worker scaling up from 1 to 2 nodes
+05/13/24 13:54 [I] New state: SCALING
+05/13/24 13:56 [I] New state: COOLDOWN
+05/13/24 13:01 [I] New state: RUNNING
 ```
 
 ```shell
@@ -425,20 +437,41 @@ Hang tight while we grab the latest from your chart repositories...
 Update Complete. ⎈Happy Helming!⎈
 ```
 
-3. Pull the chart (version `10.24.0`).
+3. Patch the `HelmChart/one-traefik` CRD object.
 
 ```shell
-$ helm pull traefik/traefik --version '10.24.0'
-```
+#/usr/bin/env bash
 
-4. Patch the `HelmChart/one-traefik` CRD object.
+set -eo pipefail
 
-```shell
-$ kubectl -n kube-system patch helmchart/one-traefik --type merge --patch-file /dev/fd/0 <<EOF
-{"spec": {"chartContent": "$(base64 -w0 < ./traefik-10.24.0.tgz)"}}
+helm pull traefik/traefik --version '28.0.0'
+
+if ! test -f /opt/one-appliance/addons/one-traefik-backup.yaml; then
+    cat /opt/one-appliance/addons/one-traefik.yaml | tee /opt/one-appliance/addons/one-traefik-backup.yaml
+fi
+
+install -m u=rw,go= -D /dev/fd/0 /opt/one-appliance/addons/kustomization.yaml <<EOF
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+resources:
+  - one-traefik-backup.yaml
+patches:
+  - target:
+      kind: HelmChart
+      group: helm.cattle.io
+      version: v1
+      name: one-traefik
+    patch: |
+      - op: replace
+        path: /spec/chartContent
+        value: >-
+          $(base64 -w0 < ./traefik-28.0.0.tgz)
 EOF
-helmchart.helm.cattle.io/one-traefik patched
+
+kubectl kustomize /opt/one-appliance/addons/ | tee /opt/one-appliance/addons/one-traefik.yaml
 ```
+
+4. Verify that Traefik's pods have beed recreated.
 
 ```shell
 $ kubectl -n traefik-system get pods
@@ -449,9 +482,12 @@ one-traefik-7c5875d657-bsp4v   1/1     Running   0          88s
 
 ```shell
 $ kubectl -n traefik-system get pods -o jsonpath='{range .items[*]}{.spec.containers[0].image}{"\n"}{end}'
-traefik:2.8.0
-traefik:2.8.0
+docker.io/traefik:v3.0.0
+docker.io/traefik:v3.0.0
 ```
+
+> [!WARNING]
+> Since Treafik **3.0.0** the `apiVersion: traefik.containo.us/v1alpha1` field in CRD objects must be replaced with `apiVersion: traefik.io/v1alpha1`. Please update/patch all your Traefik-specific CRD objects.
 
 > [!IMPORTANT]
 > To make the upgrade happen RKE2 needs to be able to download various docker images, that's why enabling access to the public Internet during the upgrade procedure is recommended.

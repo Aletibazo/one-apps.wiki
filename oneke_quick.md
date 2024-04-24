@@ -41,10 +41,10 @@ Private Network              │                   │
  └ ─ ─ ─ ─ ─ ─ ─ ─┘  └ ─ ─ ─ ─ ─ ─ ─ ─┘  └ ─ ─ ─ ─ ─ ─ ─ ─┘
 ```
 
-1. Download the `Service OneKE 1.27` from the OpenNebula Marketplace:
+1. Download the `Service OneKE 1.29` from the OpenNebula Marketplace:
 
    ```shell
-   $ onemarketapp export 'Service OneKE 1.27' 'Service OneKE 1.27' --datastore 1
+   $ onemarketapp export 'Service OneKE 1.29' 'Service OneKE 1.29' --datastore 1
    IMAGE
        ID: 202
        ID: 203
@@ -61,7 +61,7 @@ Private Network              │                   │
 > IDs are automatically assigned and their actual values depend on the state of the OpenNebula cluster at hand.
 
 > [!IMPORTANT]
-> You can also use the `Service OneKE 1.27 Airgapped`, the airgapped version that includes all the docker images required for initial deployment (without the Internet connection).
+> You can also use the `Service OneKE 1.29 Airgapped`, the airgapped version that includes all the docker images required for initial deployment (without the Internet connection).
 
 2. [*Optional*] Adjust Flow and VM templates to meet you needs. (You may want to increase `CPU` and `MEMORY` for workers, add `HOT_RESIZE=[...]` or setup anti-affined VM groups, etc...)
 
@@ -125,7 +125,7 @@ Private Network              │                   │
        }
    }
    EOF
-   $ oneflow-template instantiate 'Service OneKE 1.27' /tmp/OneKE-instantiate
+   $ oneflow-template instantiate 'Service OneKE 1.29' /tmp/OneKE-instantiate
    ID: 105
    ```
 
@@ -134,7 +134,7 @@ Private Network              │                   │
    ```shell
    $ oneflow list
      ID USER     GROUP    NAME                           STARTTIME STAT
-    105 oneadmin oneadmin Service OneKE 1.27        02/15 09:46:56 RUNNING
+    105 oneadmin oneadmin Service OneKE 1.29        05/13 12:34:56 RUNNING
    ```
    and all VMs are also in RUNNING state
 
