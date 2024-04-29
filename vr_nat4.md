@@ -45,10 +45,10 @@ CONTEXT = [
 Gives:
 
 ```shell
-$ iptables -t nat -vnL NAT4
-Chain NAT4 (1 references)
+$ iptables -t nat -vnL NAT4-MASQ
+Chain NAT4-MASQ (1 references)
  pkts bytes target     prot opt in     out     source               destination
-12345 6789K MASQUERADE  0    --  *      eth0    0.0.0.0/0            0.0.0.0/0
+  782 47944 MASQUERADE  0    --  *      eth0    0.0.0.0/0            0.0.0.0/0
 ```
 
 ## Static, DNAT-based port-forwarding
