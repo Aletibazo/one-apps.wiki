@@ -95,6 +95,9 @@ This file can be shared with the peer so that they can establish the VPN tunnel 
 > [!NOTE]
 > By default the virtual router will configure 5 peers, ranging from ``ONEAPP_VNF_WG_PEER0`` to ``ONEAPP_VNF_WG_PEER4``
 
+> [!IMPORTANT]
+> The configuration is published through the onegate service. It needs to be up and running in order to get the configuration files.
+
 ## Configuration Attributes
 
 ### Peer Configuration
