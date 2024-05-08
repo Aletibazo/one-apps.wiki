@@ -51,6 +51,7 @@ The OpenNebula Apps project offers a comprehensive suite of tools to construct s
     * [DNS](vr_dns)
     * [DHCP4](vr_dhcp4)
     * [Keepalived: Failover](vr_keepalive)
+    * [Wireguard VPN](vr_wg)
   * [Glossary](vr_glossary)
 * WordPress
   * [Release Notes](wp_release)
