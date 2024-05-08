@@ -65,6 +65,9 @@ Simply specify the interfaces connected to the **public network** (``ONEAPP_VNF_
 
 Once the virtual router is running you can retrieve each peer configuration from the associated VM template. The configuration is stored as ``ONEAPP_VNF_WG_PEER<number>``, such as ``ONEAPP_VNF_WG_PEER0`` for the first peer. 
 
+> [!NOTE]
+> By default the virtual router will configure 5 peers, ranging from ``ONEAPP_VNF_WG_PEER0`` to ``ONEAPP_VNF_WG_PEER4``
+
 For example, suppose we have the following router:
 
 ```shell
@@ -90,13 +93,13 @@ PresharedKey = bE+zJ2AYzdjMv085O82eOB1Gn82wBxtlcUDy7JY5T0Q=
 AllowedIPs   = 192.168.101.0/24
 ```
 
+> [!IMPORTANT]
+> The configuration is published through the onegate service. It needs to be up and running in order to get the configuration files.
+
 This file can be shared with the peer so that they can establish the VPN tunnel by executing ``wg-quick up wg0.conf``
 
 > [!NOTE]
-> By default the virtual router will configure 5 peers, ranging from ``ONEAPP_VNF_WG_PEER0`` to ``ONEAPP_VNF_WG_PEER4``
-
-> [!IMPORTANT]
-> The configuration is published through the onegate service. It needs to be up and running in order to get the configuration files.
+> The ``AllowedIPs`` parameter corresponds to the network address of the OpenNebula virtual network. It is recommend to set the ``NETWORK_MASK`` attribute for all networks. 
 
 ## Configuration Attributes
 
