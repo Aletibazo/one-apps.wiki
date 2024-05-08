@@ -63,7 +63,31 @@ Simply set the interfaces connected to the **public network** (``ONEAPP_VNF_WG_I
 
 ### Client Configuration
 
-Once the virtual router is running you can gran each peer configuration from the associated VM template. The configuration is stored as ``ONEAPP_VNF_WG_PEER<number>``, e.g. ``ONEAPP_VNF_WG_PEER0`` for the first peer.
+Once the virtual router is running you can grab each peer configuration from the associated VM template. The configuration is stored as ``ONEAPP_VNF_WG_PEER<number>``, e.g. ``ONEAPP_VNF_WG_PEER0`` for the first peer. Foe example, let us consider the following router:
+
+```shell
+$ onevm list
+  ID USER     GROUP    NAME                                 STAT  CPU     MEM HOST                           TIME
+...
+  27 oneadmin oneadmin vrouter_base_service                 runn  0.1   1024M alma9-kvm-3                0d 00h41
+```
+
+You can get the configuration with:
+
+```shell
+$ onevm show -j 27 | jq -r '.VM.USER_TEMPLATE.ONEAPP_VNF_WG_PEER1|@base64d' > wg0.conf
+$ cat wg0.conf
+[Interface]
+Address    = 169.254.33.3/24
+PrivateKey = SGRNU+K6IojzpAVK/PoVTgtR88EskRnLyyTbkBnPbFg=
+
+[Peer]
+Endpoint     = 192.168.150.100:51820
+PublicKey    = JhxZynn2cJSfqOO92f3aQvqBR6ksDN1Td9CA6jVd/G4=
+PresharedKey = bE+zJ2AYzdjMv085O82eOB1Gn82wBxtlcUDy7JY5T0Q=
+AllowedIPs   = 192.168.101.0/24
+```
+This file can be sent to the peer so she can create the VPN tunnel by simply running ``wg-quick up wg0.conf``
 
 > [!NOTE]
 > By default the virtual router will configure 5 peers, from ``ONEAPP_VNF_WG_PEER0`` to ``ONEAPP_VNF_WG_PEER4``
