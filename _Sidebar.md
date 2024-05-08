@@ -40,6 +40,7 @@
     * [DNS](vr_dns)
     * [DHCP4](vr_dhcp4)
     * [Keepalived: Failover](vr_keepalive)
+    * [Wireguard VPN](vr_wg)
   * [Glossary](vr_glossary)
 * WordPress
   * [Release Notes](wp_release)
