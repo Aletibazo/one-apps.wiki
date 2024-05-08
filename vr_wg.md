@@ -59,11 +59,13 @@ The simplest way to enable the WireGuard module is to include the following attr
     ]
 ```
 
-Simply set the interfaces connected to the **public network** (``ONEAPP_VNF_WG_INTERFACE_OUT``) and to the **private network** (``ONEAPP_VNF_WG_INTERFACE_IN``). 
+Simply specify the interfaces connected to the **public network** (``ONEAPP_VNF_WG_INTERFACE_OUT``) and the **private network** (``ONEAPP_VNF_WG_INTERFACE_IN``). 
 
 ### Client Configuration
 
-Once the virtual router is running you can grab each peer configuration from the associated VM template. The configuration is stored as ``ONEAPP_VNF_WG_PEER<number>``, e.g. ``ONEAPP_VNF_WG_PEER0`` for the first peer. Foe example, let us consider the following router:
+Once the virtual router is running you can retrieve each peer configuration from the associated VM template. The configuration is stored as ``ONEAPP_VNF_WG_PEER<number>``, such as ``ONEAPP_VNF_WG_PEER0`` for the first peer. 
+
+For example, suppose we have the following router:
 
 ```shell
 $ onevm list
@@ -87,15 +89,36 @@ PublicKey    = JhxZynn2cJSfqOO92f3aQvqBR6ksDN1Td9CA6jVd/G4=
 PresharedKey = bE+zJ2AYzdjMv085O82eOB1Gn82wBxtlcUDy7JY5T0Q=
 AllowedIPs   = 192.168.101.0/24
 ```
-This file can be sent to the peer so she can create the VPN tunnel by simply running ``wg-quick up wg0.conf``
+
+This file can be shared with the peer so that they can establish the VPN tunnel by executing ``wg-quick up wg0.conf``
 
 > [!NOTE]
-> By default the virtual router will configure 5 peers, from ``ONEAPP_VNF_WG_PEER0`` to ``ONEAPP_VNF_WG_PEER4``
+> By default the virtual router will configure 5 peers, ranging from ``ONEAPP_VNF_WG_PEER0`` to ``ONEAPP_VNF_WG_PEER4``
 
 ## Configuration Attributes
 
 ### Peer Configuration
 
+All the WireGuard configuration files are stored (base64 encoded) in the VM template. When you are running a virtual router with multiple instances these information is stored on all instances. In particular you'll find:
+
+- ``ONEAPP_VNF_WG_SERVER`` the configuration file for the WireGuard server running in the virtual router.
+- ``ONEAPP_VNF_WG_PEER0``, ``ONEAPP_VNF_WG_PEER1``,... Configuration file for each peer.
+
+> [!IMPORTANT]
+> The configuration files include the server and client private keys. This values are protected with the standard access control mechanisms of OpenNebula. You may consider to include them as part of the [encrypted attributes](https://docs.opennebula.io/stable/installation_and_configuration/opennebula_services/oned.html?highlight=encrypted#encrypted-attributes-configuration) to further protect them.
+
 ### Module Context Attributes
 
 All module configuration attributes are set from the virtual router definition, you can override default settings by defining them in the context section of the associated VM template.
+
+Sure, here's the list presented in table form:
+
+| Parameter Name                | Default Value   | Description                                                                                   |
+|-------------------------------|-----------------|-----------------------------------------------------------------------------------------------|
+| ONEAPP_VNF_WG_ENABLED         | "NO"            | Enables the service.                                                                          |
+| ONEAPP_VNF_WG_INTERFACE_OUT   | -               | The NIC to connect peers, its IP will be the service endpoint (MANDATORY).                   |
+| ONEAPP_VNF_WG_INTERFACE_IN    | -               | The NIC to connect to the private network (MANDATORY).                                          |
+| ONEAPP_VNF_WG_LISTEN_PORT     | 51820           | Listen port number, defaults to 51820.                                                         |
+| ONEAPP_VNF_WG_DEVICE          | wg0             | WG device name, defaults to wg0.                                                              |
+| ONEAPP_VNF_WG_PEERS           | 5               | Number of peers, for each one it will generate peer configuration and associated keys.                      |
+| ONEAPP_VNF_WG_SUBNET          | 169.254.33.0/24 | Subnet used to interconnect WG peers; these addresses should not be part of an OpenNebula virtual network. |
