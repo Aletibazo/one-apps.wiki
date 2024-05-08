@@ -9,7 +9,7 @@ In this guide we'll refer to the following concepts:
 - **Peer**. Devices linked via point-to-point VPN tunnels. Peers includes both the virtual router and the clients aiming to join the OpenNebula private network.
 - **Public network**. Represents the external, untrusted network interconnecting the peers.
 - **Private network**. This is the OpenNebula virtual network you want to connect to.
-- **Peer network**. In addition to public network IP addresses, peers uses special IP addresses to communicate. The peer network refers to this address space. 
+- **Peer network**. In addition to public network IP addresses, peers uses special IP addresses to communicate through the VPN tunnels. The peer network refers to this address space. 
 
 > [!IMPORTANT]
 > The Peer network operates internally within WireGuard and does not require the creation of an associated OpenNebula virtual network or NIC.
