@@ -31,7 +31,7 @@ The following figure depicts the basic LAN topology assumed by the module:
 │                │                                
 │ Virtual Router │                                
 │                │                                
-│     ┌────┐     │              ┼                 
+│     ┌────┐     │                              
 └─────┤eth1├─────┘                                
       └──┬─┘                                      
          │                                        
