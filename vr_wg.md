@@ -80,7 +80,7 @@ $ onevm list
 You can get the configuration with:
 
 ```shell
-$ onevm show -j 27 | jq -r '.VM.USER_TEMPLATE.ONEAPP_VNF_WG_PEER1|@base64d' > wg0.conf
+$ onevm show -j 27 | jq -r '.VM.USER_TEMPLATE.ONEGATE_VNF_WG_PEER1|@base64d' > wg0.conf
 $ cat wg0.conf
 [Interface]
 Address    = 169.254.33.3/24
@@ -107,8 +107,8 @@ This file can be shared with the peer so that they can establish the VPN tunnel 
 
 All the WireGuard configuration files are stored (base64 encoded) in the VM template. When you are running a virtual router with multiple instances these information is stored on all instances. In particular you'll find:
 
-- ``ONEAPP_VNF_WG_SERVER`` the configuration file for the WireGuard server running in the virtual router.
-- ``ONEAPP_VNF_WG_PEER0``, ``ONEAPP_VNF_WG_PEER1``,... Configuration file for each peer.
+- ``ONEGATE_VNF_WG_SERVER`` the configuration file for the WireGuard server running in the virtual router.
+- ``ONEGATE_VNF_WG_PEER0``, ``ONEGATE_VNF_WG_PEER1``,... Configuration file for each peer.
 
 > [!IMPORTANT]
 > The configuration files include the server and client private keys. This values are protected with the standard access control mechanisms of OpenNebula. You may consider to include them as part of the [encrypted attributes](https://docs.opennebula.io/stable/installation_and_configuration/opennebula_services/oned.html?highlight=encrypted#encrypted-attributes-configuration) to further protect them.
