@@ -25,11 +25,10 @@ The contextualization parameters ([CONTEXT section](https://docs.opennebula.io/s
 The service listens on the address (or, IP resolved name) defined in `ONEAPP_HARBOR_HOSTNAME`. If no parameter is provided, it tries to use the first routable address of the VM. The `ONEAPP_HARBOR_HOSTNAME` will be the IP used to contact the Harbor service.
 
 ### SSL
-If `ONEAPP_HARBOR_SSL_CERT` and `ONEAPP_HARBOR_SSL_KEY` are set, the service will use this certificate for the HTTPS (port 443) service. If not, a self-signed certificate will be generated. 
+If `ONEAPP_HARBOR_SSL_CERT` and `ONEAPP_HARBOR_SSL_KEY` are set, the service will use this certificate for the HTTPS (port 443) service. If not, a self-signed certificate will be generated. In this case, you will have to add the repository (value of ``ONEAPP_HARBOR_HOSTNAME``)  to the list of ``insecure-registries`` in ``/etc/docker/daemon.json`` configuration file.
 
 > [!NOTE]
 > The service will also listen on port 80 (HTTP), redirecting the traffic to the HTTPS port. 
-
 
 > [!IMPORTANT]
 > The self-signed certificates are impractical for a production environment! For the serious use, you should get SSL certificates from a trusted certificate authority such as [Let’s Encrypt](https://letsencrypt.org/).
