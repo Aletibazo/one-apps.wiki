@@ -23,8 +23,6 @@ The parameters should be provided in the CONTEXT section of the Virtual Machine 
 | ``HARBOR_SSL_KEY``                 |               | configure | SSL private key (.key content)    |
 | ``HARBOR_PERSISTENT_DEV``          |               | configure | Harbor data persistent device (sda, vda, etc.) |
 
-
-
 ### Site Address
 The service listens on the address (or, IP resolved name) defined in `HARBOR_HOSTNAME`. If no parameter is provided, it tries to use the first routable address of the virtual machine. It’s a good practice to assign a proper IP address to your virtual machine and also this address as a value of `HARBOR_HOSTNAME`.
 
@@ -41,7 +39,7 @@ If `HARBOR_SSL_CERT` and `HARBOR_SSL_KEY` are set, the service will use this cer
 
 ### Data persistency
 
-In order to configure data persistency, please arrach a secondary **persistent** disk to the VM, indicate the disk label in HARBOR_PERSISTENT_DEV and launch the appliance. The guest OS will follow some rules for the disk naming. It will name the disk as sdX or vdX depending on the bus used (VirtIO or SCSI) and the last letter will be in alfabetical order considering the currently attached disks. For instance:
+In order to configure data persistency, please attach a secondary **persistent** disk to the VM, indicate the disk label in HARBOR_PERSISTENT_DEV and launch the appliance. The guest OS will follow some rules for the disk naming. It will name the disk as sdX or vdX depending on the bus used (VirtIO or SCSI) and the last letter will be in alfabetical order considering the currently attached disks. For instance:
 - If the guest os already has a VirtIO disk attached (vda) and you attach another VirtIO disk, the new disk will be named vdb
 - If the guest os already has a VirtIO disk attached (vda) and you attach a SCSI disk, the new disk will be named sda
 
