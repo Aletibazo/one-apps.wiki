@@ -49,3 +49,82 @@ If no disk label is enforced from OpenNebula, consider this simple logic when se
 
 Persistent disks will not be deleted when the VM terminates. 
 
+### Quick Start
+
+In order to easily launch a Harbor appliance, use the following VM Template:
+
+```
+CONTEXT = [
+  HARBOR_ADMIN_PASSWORD = "$HARBOR_ADMIN_PASSWORD",
+  HARBOR_DB_PASSWORD = "$HARBOR_DB_PASSWORD",
+  HARBOR_HOSTNAME = "$HARBOR_HOSTNAME",
+  HARBOR_PERSISTENT_DEV = "$HARBOR_PERSISTENT_DEV",
+  HARBOR_SSL_CERT = "$HARBOR_SSL_CERT",
+  HARBOR_SSL_KEY = "$HARBOR_SSL_KEY",
+  NETWORK = "YES",
+  REPORT_READY = "YES",
+  SSH_PUBLIC_KEY = "$USER[SSH_PUBLIC_KEY]",
+  TOKEN = "YES" ]
+CPU = "2"
+DISK = [
+  IMAGE = "service_Harbor",
+  IMAGE_UNAME = "oneadmin"]
+DISK = [
+  IMAGE = "Harbor_storage",
+  IMAGE_UNAME = "oneadmin" ]
+GRAPHICS = [
+  LISTEN = "0.0.0.0",
+  TYPE = "VNC" ]
+HOT_RESIZE = [
+  CPU_HOT_ADD_ENABLED = "NO",
+  MEMORY_HOT_ADD_ENABLED = "NO" ]
+INPUTS_ORDER = "HARBOR_ADMIN_PASSWORD,HARBOR_DB_PASSWORD,HARBOR_HOSTNAME,HARBOR_SSL_CERT,HARBOR_SSL_KEY"
+MEMORY = "4096"
+MEMORY_RESIZE_MODE = "BALLOONING"
+MEMORY_UNIT_COST = "MB"
+OS = [
+  ARCH = "x86_64",
+  FIRMWARE = "",
+  FIRMWARE_SECURE = "YES" ]
+USER_INPUTS = [
+  HARBOR_ADMIN_PASSWORD = "O|password|** Password for the admin Harbor user (defaults to Harbor12345)",
+  HARBOR_DB_PASSWORD = "O|password|** Password for the internal Harbor database (defaults to random)",
+  HARBOR_HOSTNAME = "O|text|** Hostname or IP address to expose Harbor. Defaults to 0.0.0.0| |",
+  HARBOR_PERSISTENT_DEV = "O|text|** Harbor data persistent device (e.g. 'vda'). Defaults to None| |",
+  HARBOR_SSL_CERT = "O|text64|** SSL certificate| |",
+  HARBOR_SSL_KEY = "O|text64|** SSL key| |" ]
+```
+
+After creating the VM Template, create a persistent disk named Harbor_storage with the following CLI command:
+```
+oneimage create -d 1 --name Harbor_storage --prefix vd --fs xfs --size 40960 --type OS --format qcow2 --persistent
+```
+> [!NOTE]
+> Adjust the datastore ID, disk size, and disk FS type. The command uses datastore 1, disk size of 40960MB and XFS filesystem type.
+
+Instantiate the VM Template:
+- Select the network where you want the service to be exposed
+- Set a Harbor admin password. If not set, the password will default to Harbor12345
+- Set a Harbor DB password. If not set, a random one will be generated
+- Set a hostname/IP where you want the service to be exposed. If not set, it will default to the VM main IP
+- Set the persistent device label. If the oneimage command stated above is used, the label should be "vda". 
+- Set you SSL cert and key
+
+Once the template has been instantiated, you will be able to access the Harbor portal by reaching the specified HARBOR_HOSTNAME through a web browser. There, you will be able to login with the admin user and the password provided in the HARBOR_ADMIN_PASSWORD context variable. 
+
+In the Harbor portal you will be able to create new users, registry endpoints, manage replication, distributions, etc. Create a new user.
+
+You will be able to login to the repository from any machine that can reach it. For instance:
+docker login <VM-IP>
+
+You will be prompted to introduce the username and password. You can use the ones of the newly created user. 
+
+> [!IMPORTANT]
+> If the SSL certificate being used by Harbor is self-signed, you will have to add the repository to the list of insecure registries. You can do it by modifying the /etc/docker/daemon.json configuration file with the following content (replace \<IP\> with the IP or hostname of your Harbor registry):
+```
+{
+    "insecure-registries" : [ "<IP>" ]
+}
+```
+
+You will now be able to pull and push images into the Harbor repository.
