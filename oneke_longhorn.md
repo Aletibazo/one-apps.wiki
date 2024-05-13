@@ -68,4 +68,13 @@ parameters:
 > [!IMPORTANT]
 > To deploy Longhorn:
 >  - Set `ONEAPP_K8S_LONGHORN_ENABLED` to "YES".
->  - Scale up the `storage` role to at least a single VM (or modify the `Service OneKE 1.27` template before instantiating).
+>  - In order to avoid split-brain situations, Longhorn expect at least three storage nodes. Scale up the `storage` role cardinality to **at least three VMs** (or modify the `Service OneKE 1.27` template before instantiating).
+
+
+## Longhorn Web UI
+You will be able to manage Longhorn thorugh its Web UI. Longhorn will create a ClusterIP Kubernetes service indicating its IP address and port. Check it with the following command:
+```
+kubectl -n longhorn-system get svc | grep longhorn-frontend
+```
+
+You will be able to reach the Web UI from any of the cluster nodes. You can use a SOCKs proxy (i.e. the SSH SOCKS proxy functionality) to open the Web UI in a web browser. Alternatively, if Traefik is enabled in the cluster, you can expose the Longhorn service through the external VNF IP by creating an IngressRoute object. 
