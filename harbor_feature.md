@@ -30,7 +30,7 @@ If `ONEAPP_HARBOR_SSL_CERT` and `ONEAPP_HARBOR_SSL_KEY` are set, the service wil
 If not, a self-signed certificate will be generated using the provided value in ``ONEAPP_HARBOR_HOSTNAME`` or the first routable VM IP address. In this case, you will have to add the repository (value of ``ONEAPP_HARBOR_HOSTNAME`` or VM IP)  to the list of ``insecure-registries`` in ``/etc/docker/daemon.json`` configuration file.
 
 > [!IMPORTANT]
-> The self-signed certificates are impractical for a production environment! For the serious use, you should get SSL certificates from a trusted certificate authority such as [Let’s Encrypt](https://letsencrypt.org/).
+> The self-signed certificates are impractical for a production environment! For the serious use, you should get SSL certificates from a trusted certificate authority.
 
 ### Registry Data
 
