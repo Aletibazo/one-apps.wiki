@@ -72,7 +72,7 @@ parameters:
 
 
 ## Accessing the Longhorn Web UI
-You will be able to manage Longhorn thorugh its Web UI. Longhorn will create a ClusterIP Kubernetes service indicating its IP address and port. Check it with the following command:
+You will be able to manage Longhorn through its Web UI. Longhorn will create a ClusterIP Kubernetes service, you can check the IP address and port with:
 ```
 kubectl -n longhorn-system get svc | grep longhorn-frontend
 ```
