@@ -40,13 +40,3 @@ Once the template has been instantiated, you will be able to access the Harbor p
     "insecure-registries" : [ "<IP>" ]
 }
 ```
-
-## Optional - Registry Disk
-We also recommend creating a persistent disk to store the container images so you can keep the registry data once the Harbor VM is terminated. For example, use the following CLI command to create a ``harbor_storage`` image:
-
-```
-oneimage create -d default --name Harbor_storage --prefix vd --fs xfs --size 40960 --type OS --format qcow2 --persistent
-```
-> [!NOTE]
-> Adjust the datastore ID, disk size, and disk FS type. The command uses the default datastore, a disk size of 40960MB and XFS filesystem type. Also the image can be ``--persistent`` to keep a copy of the  registry data after the VM is destroyed.
-
