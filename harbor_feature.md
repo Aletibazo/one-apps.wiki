@@ -44,3 +44,6 @@ oneimage create -d default --name Harbor_storage --prefix vd --fs xfs --size 409
 > Adjust the datastore ID, disk size, and disk FS type. The command uses the default datastore, a disk size of 40960MB and XFS filesystem type. Also the image can be ``--persistent`` to keep a copy of the  registry data after the VM is destroyed.
 
 Finally add a ``DISK`` to the Harbor VM template based on this new image. Now you need to configure the appliance to use this disk by setting the ``ONEAPP_HARBOR_REGISTRY_DEV`` to the disk device. The actual device used by the Guest OS will the depend on the bus  e.g. sdb or vdb depending on the ``DEV_PREFIX`` used in the ``oneimage create`` above.
+
+> [!IMPORTANT]
+> You need to use the same ``ONEAPP_HARBOR_ADMIN_PASSWORD`` and ``ONEAPP_HARBOR_DB_PASSWORD`` on all Harbor instances using the same registry disk image.
