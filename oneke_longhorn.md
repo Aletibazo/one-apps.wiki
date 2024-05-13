@@ -71,7 +71,7 @@ parameters:
 >  - In order to avoid split-brain situations, Longhorn expect at least three storage nodes. Scale up the `storage` role cardinality to **at least three VMs** (or modify the `Service OneKE 1.27` template before instantiating).
 
 
-## Longhorn Web UI
+## Accessing the Longhorn Web UI
 You will be able to manage Longhorn thorugh its Web UI. Longhorn will create a ClusterIP Kubernetes service indicating its IP address and port. Check it with the following command:
 ```
 kubectl -n longhorn-system get svc | grep longhorn-frontend
