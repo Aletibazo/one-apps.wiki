@@ -30,10 +30,10 @@ CONTEXT = [
 ]
 ```
 
+When OpenNebula finds this option it adds the IP information for each of the network interfaces configured plus extra information that resides in the Virtual Network template, like DNS, gateway and network mask.
+
 > [!IMPORTANT]
 > VM NIC and Virtual Networks can define multiple attributes that are passed through `CONTEXT` to the guest OS, like `GATEWAY`, `DNS` or `METRIC`, please [check the complete list here](https://docs.opennebula.io/stable/management_and_operations/references/vnet_template.html#contextualization-attributes) for setting up the guest interfaces.
-
-When OpenNebula finds this option it adds the IP information for each of the network interfaces configured plus extra information that resides in the Virtual Network template, like DNS, gateway and network mask.
 
 > [!WARNING]
 > When having several NICs with GATEWAY defined, it is important to have different `METRIC` attributes on each. If this attribute is missing, they will default to the same value and that could cause issues with certain `NETCFG_TYPE` network configuration types.
