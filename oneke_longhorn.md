@@ -77,4 +77,54 @@ You will be able to manage Longhorn through its Web UI. Longhorn will create a C
 kubectl -n longhorn-system get svc | grep longhorn-frontend
 ```
 
-You will be able to reach the Web UI from any of the cluster nodes. You can use a SOCKs proxy (i.e. the SSH SOCKS proxy functionality) to open the Web UI in a web browser. Alternatively, if Traefik is enabled in the cluster, you can expose the Longhorn service through the external VNF IP by creating an IngressRoute object. 
+You will be able to reach the Web UI from any of the cluster nodes. You can use a SOCKs proxy (i.e. the SSH SOCKS proxy functionality) to open the Web UI in a web browser. 
+
+Alternatively, if Traefik is enabled in the cluster, you can expose the Longhorn service through the external VNF IP by creating an IngressRoute object. To do so, create the following Kubernetes manifest in the Master node (or in any device with access to the Kubernetes control plane):
+
+`manifest.yml:`
+```
+---
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: redirect-longhorn-frontend
+  namespace: longhorn-system
+spec:
+  redirectRegex:
+    regex: ^(.*)/longhorn$
+    replacement: $1/longhorn/
+    permanent: false
+---
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: rewrite-longhorn-frontend
+  namespace: longhorn-system
+spec:
+  replacePathRegex:
+    regex: ^/longhorn/(.*)$
+    replacement: /$1
+---
+apiVersion: traefik.io/v1alpha1
+kind: IngressRoute
+metadata:
+  name: longhorn-frontend
+  namespace: longhorn-system
+spec:
+  entryPoints: [web]
+  routes:
+    - kind: Rule
+      match: PathPrefix(`/longhorn`)
+      middlewares:
+        - name: redirect-longhorn-frontend
+        - name: rewrite-longhorn-frontend
+      services:
+        - kind: Service
+          name: longhorn-frontend
+          port: 80
+          scheme: http
+```
+
+Apply it with `kubectl apply -f manifest.yml`
+
+The Longhorn Web UI will be accessible using a web browser through `http://<VNF-EXTERNAL-IP>/longhorn`
