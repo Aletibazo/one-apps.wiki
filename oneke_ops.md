@@ -45,7 +45,7 @@ $ gawk -i inplace -f- ~/.kube/config <<'EOF'
 EOF
 ```
 
-Since OneKE 1.29, it's also possible to extract kubeconfig file from *user template* of any master VMs in the master role, for example:
+**Since OneKE 1.29, it's also possible to extract kubeconfig file from *user template* of any master VMs in the master role, for example:**
 
 ```shell
 onevm show 'master_0_(service_1)' --json | jq -r '.VM.USER_TEMPLATE.ONEKE_KUBECONFIG|@base64d' | install -m u=rw,go= -D /dev/fd/0 ~/.kube/config
