@@ -32,9 +32,12 @@ CONTEXT = [
 
 When OpenNebula finds this option it adds the IP information for each of the network interfaces configured plus extra information that resides in the Virtual Network template, like DNS, gateway and network mask.
 
+> [!WARNING]
+> When having several NICs with GATEWAY defined, it is important to have different `METRIC` attributes on each. If this attribute is missing, they will default to the same value and that could cause issues with certain `NETCFG_TYPE` network configuration types.
+
 ### Guest Network Management Service
 
-The context scripts provide flexibility in selecting the guest network management service, responsible for assigning IP addresses, configuring routes, and initializing interfaces within the guest OS. By setting the context variable `NETCFG_TYPE`, users can choose from various network configuration types. 
+The context scripts provide flexibility in selecting the guest network management service, responsible for assigning IP addresses, configuring routes, and initializing interfaces within the guest OS. By setting the context variable `NETCFG_TYPE`, users can choose from various network configuration types.
 
 > [!IMPORTANT]
 > The default behavior, when `NETCFG_TYPE` is empty, involves autodetection to determine the most suitable configuration type for the platform. Only set the configuration type if you have specific requirements for a given type.
@@ -66,29 +69,28 @@ For IPv6:
 
 It's important to note that selectable configuration types and IP configuration methods are **limited to the following specific platforms**:
 
-| Platform                                                      | Network Type (`NETCFG_TYPE`)              |
-|---------------------------------------------------------------|-------------------------------------------|
-| Alpine Linux 3.15+                                            | `interfaces`                              |
-| ALT Linux p9, p10                                             | `networkd`, `nm`                          |
-| Amazon Linux 2                                                | `scripts`                                 |
-| Debian 10+                                                    | `interfaces`, `netplan`, `nm`, `networkd` |
-| Devuan 3,4                                                    | `interfaces`                              |
-| Fedora 36+                                                    | `scripts`, `nm`, `networkd`               |
-| FreeBSD 12+                                                   | `bsd`                                     |
-| openSUSE 15                                                   | `scripts`                                 |
-| RHEL-like 7 (CentOS, Oracle Linux)                            | `scripts`                                 |
-| RHEL-like 8 (CentOS, Oracle/Rocky/AlmaLinux)                  | `nm`, `scripts`, `networkd`               |
-| RHEL-like 9 (CentOS Stream 9, Oracle/Rocky/AlmaLinux)         | `nm`, `networkd`                          |
-| Ubuntu 20.04, 22.04                                           | `netplan`, `networkd`, `nm`, `interfaces` |
+| Platform                                             | Network Type (`NETCFG_TYPE`)              |
+| ---------------------------------------------------- | ----------------------------------------- |
+| Alpine                                               | `interfaces`                              |
+| ALT                                                  | `networkd`, `nm`                          |
+| Amazon Linux                                         | `scripts`                                 |
+| Debian 12                                            | `netplan`, `networkd`, `interfaces`, `nm` |
+| Debian 11-                                           | `interfaces`, `netplan`, `nm`, `networkd` |
+| Devuan                                               | `interfaces`, `netplan`, `nm`, `networkd` |
+| FreeBSD                                              | `bsd`                                     |
+| openSUSE, SLES, SLED                                 | `scripts`                                 |
+| RHEL-like 8 (CentOS, Oracle/Rocky/AlmaLinux)         | `nm`, `scripts`, `networkd`               |
+| RHEL-like 9 (CentOS Stream 9, Oracle/Rocky/AlmaLinux)| `nm`, `networkd`                          |
+| Ubuntu                                               | `netplan`, `networkd`, `interfaces`, `nm` |
 
 (other platforms not listed above are not supported for using `NETCFG_TYPE` nor `METHOD`/`IP6_METHOD`!):
 
-Known Issues:
+## Known Issues
 
 - Alpine Linux: `IP6_METHOD=dhcp` runs DHCPv4 client instead of DHCPv6,
-- Debian 10: `NETCFG_TYPE=netplan` with **networkd** doesn't configure IPv6 (only) SLAAC (`IP6_METHOD=auto`) when no IPv4 is configured,
+- Alt Linux: `DEV_PREFIX=vd` is the only `DEV_PREFIX` that results in a booting OS.
 - Debian/Ubuntu: `NETCFG_TYPE=netplan` with **NetworkManager** might not configure IPv6 SLAAC (`IP6_METHOD=auto`) for hot-plugged interfaces,
-- Debian 10 and Ubuntu 18.04, 20.04: might trigger DHCPv6 with `IP6_METHOD=auto`
+- Ubuntu 20.04: might trigger DHCPv6 with `IP6_METHOD=auto`
   - on `NETCFG_TYPE=netplan` with **networkd**,
   - on `NETCFG_TYPE=networkd`.
 
