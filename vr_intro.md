@@ -14,3 +14,4 @@ There are several featurealities the VR brings:
 - [SDNAT4,](vr_sdnat4) a public to private, private to public IP address mapping (SNAT + DNAT).
 - [DNS,](vr_dns) a DNS recursor (to provide DNS to isolated virtual networks).
 - [DHCP4,](vr_dhcp4) a DHCP server implementation (if the usual contextualization doesn't work for you).
+- [WireGuard,](vr_wg) a simple and lightweight VPN server to securely connect to OpenNebula virtual networks. 
