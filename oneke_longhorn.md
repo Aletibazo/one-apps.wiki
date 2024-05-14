@@ -83,7 +83,7 @@ You should be able to reach the Web UI from any of the cluster nodes or using a 
 Alternatively, if Traefik is enabled in the cluster, you can expose the Longhorn service through the external VNF IP by creating an IngressRoute object. To do so, create the following Kubernetes manifest in the Master node (or in any device with access to the Kubernetes control plane):
 
 `manifest.yml:`
-```
+```yaml
 ---
 apiVersion: traefik.io/v1alpha1
 kind: Middleware
