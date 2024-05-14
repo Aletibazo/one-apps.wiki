@@ -30,6 +30,9 @@ CONTEXT = [
 ]
 ```
 
+> [!IMPORTANT]
+> VM NIC and Virtual Networks can define multiple attributes that are passed through `CONTEXT` to the guest OS, like `GATEWAY`, `DNS` or `METRIC`, please [check the complete list here](https://docs.opennebula.io/stable/management_and_operations/references/vnet_template.html#contextualization-attributes) for setting up the guest interfaces.
+
 When OpenNebula finds this option it adds the IP information for each of the network interfaces configured plus extra information that resides in the Virtual Network template, like DNS, gateway and network mask.
 
 > [!WARNING]
@@ -85,7 +88,7 @@ It's important to note that selectable configuration types and IP configuration 
 
 (other platforms not listed above are not supported for using `NETCFG_TYPE` nor `METHOD`/`IP6_METHOD`!):
 
-## Known Issues
+### Known Issues
 
 - Alpine Linux: `IP6_METHOD=dhcp` runs DHCPv4 client instead of DHCPv6,
 - Alt Linux: `DEV_PREFIX=vd` is the only `DEV_PREFIX` that results in a booting OS.
