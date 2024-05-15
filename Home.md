@@ -59,7 +59,7 @@ The OpenNebula Apps project offers a comprehensive suite of tools to construct s
   * [Release Notes](wp_release)
   * [Overview](wp_intro)
   * [Features and usage](wp_feature)
-* Harbor container registry
+* Harbor Container Registry
   * [Release Notes](harbor_release)
   * [Overview](harbor_intro)
   * [Quick Start](harbor_quick)
