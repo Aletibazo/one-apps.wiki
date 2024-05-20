@@ -17,6 +17,8 @@
   * [Context attributes reference](win_ref)
   * [Developer information](win_dev)
   * [Troubleshooting and Logs](win_log)
+* [OpenNebula Apps Overview](apps_intro)
+* [OS Appliances update policy](apps_update_policy)
 * OneKE (OpenNebula Kubernetes Edition)
   * [Release Notes](oneke_release)
   * [Overview](oneke_intro)
