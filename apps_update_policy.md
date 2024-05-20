@@ -4,7 +4,7 @@
   - We regularly update all major versions until reaching end-of-life
   - For Ubuntu we only support LTS versions
 
-2. Secondary distributions: _Alt, Amazon, OpenSuse_
+2. Secondary distributions: _Alt, Amazon, OpenSUSE_
   - We regularly update only the last major version
 
 3. Updates are done regularly, at worse every 2 months
