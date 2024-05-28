@@ -65,7 +65,7 @@ The OpenNebula Apps project offers a comprehensive suite of tools to construct s
   * [Overview](harbor_intro)
   * [Quick Start](harbor_quick)
   * [Features and usage](harbor_feature)
-* MnIO
+* MinIO
   * [Release Notes](minio_release)
   * [Overview](minio_intro)
   * [Quick Start](minio_quick)
