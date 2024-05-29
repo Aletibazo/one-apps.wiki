@@ -23,3 +23,5 @@ The latest version of MinIO appliance can be downloaded from the OpenNebula publ
 * OpenNebula version: >= 6.4
 * [Recommended Memory](https://min.io/docs/minio/linux/operations/checklists/hardware.html#minio-hardware-checklist-memory): 32GB
 * Minimum disks for Single-Node Multi-Drive: 4 disks, 8 disks recommended
+
+Next: [MinIO Quick Start](minio_quick)
