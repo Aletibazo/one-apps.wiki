@@ -26,3 +26,7 @@ The contextualization parameters ([CONTEXT section](https://docs.opennebula.io/s
 To configure MinIO as Storage Backend use the parameter ``ONEAPP_STORAGE=minio`` in conjunction with ``ONEAPP_MINIO_ENDPOINT``, ``ONEAPP_MINIO_ACCESS_KEY_ID`` and ``ONEAPP_MINIO_SECRET_ACCESS_KEY``. These parameters have to point to a valid and reachable MinIO server endpoint.
 
 The parameter ``ONEAPP_MINIO_BUCKETT`` is optional, and it points to an existing bucket in the MinIO server. If the bucket does not exist or if the parameter is empty, the MinIO server will generate a bucket automatically.
+
+### TLS MinIO backend
+
+When using a MinIO backend with TLS enabled, with self-signed certificates, it is necessary to provide a valid CA certificate in ``ONEAPP_MINIO_ENDPOINT_CERT``. Also note that the MinIO endpoint URL should match the certificate's subject alt name, and it may be needed to add the appropiate entry to the ``/etc/hosts`` file on the Lithops instance.
