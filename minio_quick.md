@@ -1,4 +1,4 @@
-# Quick start
+# Quick Start
 
 The default template will instantiate a [Single-Node Single-Drive](https://min.io/docs/minio/linux/operations/install-deploy-manage/deploy-minio-single-node-single-drive.html) deployment, recommended only for local testing and evaluation or small-scale data workloads that do not have availability or performance requirements.
 
@@ -42,7 +42,7 @@ To instantiate a [Single-Node Multi-Drive](https://min.io/docs/minio/linux/opera
     CPU_HOT_ADD_ENABLED="NO",
     MEMORY_HOT_ADD_ENABLED="NO" ]
   HYPERVISOR="kvm"
-  LOGO="images/logos/ubuntu.png"
+  LOGO="images/logos/minio.png"
   MEMORY="2048"
   MEMORY_UNIT_COST="MB"
   USER_INPUTS=[
