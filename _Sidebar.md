@@ -60,5 +60,10 @@
   * [Overview](minio_intro)
   * [Quick Start](minio_quick)
   * [Features and usage](minio_feature)
+* Lithops
+  * [Release Notes](lithops_release)
+  * [Overview](lithops_intro)
+  * [Quick Start](lithops_quick)
+  * [Features and usage](lithops_feature)
 * Development
   * [Virtual Router](vr_devel)
